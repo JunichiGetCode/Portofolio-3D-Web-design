@@ -5,7 +5,6 @@ import * as THREE from "three";
 import {
   createParquetFloorTextures,
   createCarpetTexture,
-  createAcousticSlatsTexture,
   createSkyTexture,
   createWhiteboardTexture,
   createDigitalClockTexture,
@@ -346,61 +345,60 @@ export default function RoomCanvas({
     rendererRef.current = renderer;
 
     // ==========================================
-    // PROCEDURAL CODE & METRICS TEXTURES FOR WORKSTATION
+    // PROCEDURAL CODE & METRICS TEXTURES FOR WORKSTATION (NEO-BRUTALIST TECH)
     // ==========================================
     const createCodeScreenTexture = () => {
       const canvas = document.createElement("canvas");
       canvas.width = 1024;
       canvas.height = 512;
       const ctx = canvas.getContext("2d")!;
-      ctx.fillStyle = "#0d1117";
+      ctx.fillStyle = "#08080C";
       ctx.fillRect(0, 0, 1024, 512);
 
-      // VS Code Window Bar
-      ctx.fillStyle = "#161b22";
+      // Neo-Brutalist Terminal Bar
+      ctx.fillStyle = "#000000";
       ctx.fillRect(0, 0, 1024, 48);
-      ctx.fillStyle = "#ff5f56";
-      ctx.beginPath();
-      ctx.arc(28, 24, 7, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#ffbd2e";
-      ctx.beginPath();
-      ctx.arc(52, 24, 7, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#27c93f";
-      ctx.beginPath();
-      ctx.arc(76, 24, 7, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.strokeStyle = "#FFE600";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(0, 0, 1024, 48);
+
+      // Buttons
+      ctx.fillStyle = "#FF3366";
+      ctx.fillRect(18, 14, 20, 20);
+      ctx.fillStyle = "#FFE600";
+      ctx.fillRect(46, 14, 20, 20);
+      ctx.fillStyle = "#00F08B";
+      ctx.fillRect(74, 14, 20, 20);
 
       // Tab File Title
-      ctx.fillStyle = "#8b949e";
-      ctx.font = "bold 16px monospace";
-      ctx.fillText("portfolio.config.ts — 3D Room Suite", 110, 31);
+      ctx.fillStyle = "#FFE600";
+      ctx.font = "bold 16px 'Space Grotesk', 'JetBrains Mono', monospace";
+      ctx.fillText("[FATIH.DEV // CORE ARCHITECTURE]", 110, 31);
 
       const lines = [
-        { text: "import { defineConfig } from '@portfolio/3d-room';", color: "#ff7b72" },
-        { text: "import { NextJs, ThreeJs, TypeScript, Tailwind } from '@tech/core';", color: "#79c0ff" },
+        { text: "import { LeadDeveloper } from '@fatih/profile';", color: "#FF3366" },
+        { text: "import { Flutter, NextJs, Laravel, PostgreSQL } from '@tech/core';", color: "#00D2FF" },
         { text: "", color: "" },
-        { text: "export default defineConfig({", color: "#d2a8ff" },
-        { text: "  name: 'Developer Portfolio',", color: "#a5d6ff" },
-        { text: "  role: 'Full-Stack Web & Mobile Developer',", color: "#7ee787" },
-        { text: "  experience: 'Production Ready & Open Source',", color: "#7ee787" },
-        { text: "  featuredProjects: ['Cloud POS SaaS', 'Clean Mobile App', 'AI Studio'],", color: "#ffa657" },
-        { text: "  architecture: 'Clean Architecture, Microservices & 60FPS WebGL',", color: "#7ee787" },
-        { text: "  license: 'MIT License • 100% Free to fork & customize',", color: "#ff7b72" },
-        { text: "});", color: "#d2a8ff" },
+        { text: "export const developer: LeadDeveloper = {", color: "#FFE600" },
+        { text: "  name: 'Muhammad Fatih Rahman',", color: "#FFFFFF" },
+        { text: "  institution: 'Telkom University Jakarta',", color: "#00F08B" },
+        { text: "  experience: '2+ Years Production Delivery',", color: "#00F08B" },
+        { text: "  featuredProjects: ['HaramainQu', 'TangkapIN', 'Juragan Bakso', 'AI Interview'],", color: "#00D2FF" },
+        { text: "  architecture: 'Clean Architecture, High-Throughput APIs, Idempotent Payments',", color: "#FFE600" },
+        { text: "  mindset: 'Anti-AI-Slop // Pure Engineered Impact & Clean Code',", color: "#FF3366" },
+        { text: "};", color: "#FFE600" },
         { text: "", color: "" },
-        { text: "export async function startExploration() {", color: "#79c0ff" },
-        { text: "  await room.loadInteractiveWorkstation();", color: "#56d364" },
-        { text: "  console.log('⚡ Welcome to your 3D interactive portfolio experience.');", color: "#8b949e" },
-        { text: "}", color: "#79c0ff" },
+        { text: "export default async function architectSolutions() {", color: "#00D2FF" },
+        { text: "  await developer.shipImpactfulApplications();", color: "#00F08B" },
+        { text: "  console.log('⚡ READY TO SHIP PRODUCTION SYSTEMS.');", color: "#FFE600" },
+        { text: "}", color: "#00D2FF" },
       ];
 
-      ctx.font = "18px 'Fira Code', monospace";
+      ctx.font = "bold 18px 'JetBrains Mono', monospace";
       lines.forEach((l, idx) => {
         if (!l.text) return;
-        ctx.fillStyle = "#30363d";
-        ctx.fillText(String(idx + 1).padStart(2, " "), 20, 85 + idx * 26);
+        ctx.fillStyle = "#FFE600";
+        ctx.fillText(String(idx + 1).padStart(2, "0"), 20, 85 + idx * 26);
         ctx.fillStyle = l.color;
         ctx.fillText(l.text, 65, 85 + idx * 26);
       });
@@ -413,49 +411,57 @@ export default function RoomCanvas({
       canvas.width = 512;
       canvas.height = 1024;
       const ctx = canvas.getContext("2d")!;
-      ctx.fillStyle = "#0c1322";
+      ctx.fillStyle = "#0D0D12";
       ctx.fillRect(0, 0, 512, 1024);
 
-      ctx.fillStyle = "#1e293b";
+      // Brutalist Header
+      ctx.fillStyle = "#FFE600";
       ctx.fillRect(0, 0, 512, 60);
-      ctx.fillStyle = "#38bdf8";
-      ctx.font = "bold 22px sans-serif";
-      ctx.fillText("SYSTEM TELEMETRY", 28, 40);
+      ctx.fillStyle = "#000000";
+      ctx.font = "900 22px 'Space Grotesk', monospace";
+      ctx.fillText("SYSTEM TELEMETRY [ACTIVE]", 24, 40);
 
       const metrics = [
-        { label: "EXPERIENCE", val: "2+ YEARS", color: "#38bdf8" },
-        { label: "SYSTEM UPTIME", val: "99.94%", color: "#34d399" },
-        { label: "SHIPPED APPS", val: "7 PRODUCTS", color: "#a855f7" },
-        { label: "CLEAN ARCHITECTURE", val: "100% MODULAR", color: "#f59e0b" },
+        { label: "EXPERIENCE", val: "2+ YEARS", color: "#FFE600" },
+        { label: "SYSTEM UPTIME", val: "99.94%", color: "#00F08B" },
+        { label: "SHIPPED APPS", val: "7 PRODUCTS", color: "#00D2FF" },
+        { label: "CLEAN ARCHITECTURE", val: "MODULAR V2", color: "#FF3366" },
       ];
 
       metrics.forEach((m, idx) => {
         const y = 80 + idx * 105;
-        ctx.fillStyle = "#131e33";
-        ctx.fillRect(25, y, 462, 85);
+        ctx.fillStyle = "#171720";
+        ctx.fillRect(20, y, 472, 85);
+        ctx.strokeStyle = "#000000";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(20, y, 472, 85);
 
-        ctx.fillStyle = "#64748b";
-        ctx.font = "bold 14px sans-serif";
-        ctx.fillText(m.label, 42, y + 32);
+        ctx.fillStyle = "#A1A1AA";
+        ctx.font = "bold 13px 'JetBrains Mono', monospace";
+        ctx.fillText(`// ${m.label}`, 36, y + 30);
 
         ctx.fillStyle = m.color;
-        ctx.font = "bold 26px sans-serif";
-        ctx.fillText(m.val, 42, y + 68);
+        ctx.font = "900 28px 'JetBrains Mono', monospace";
+        ctx.fillText(m.val, 36, y + 68);
       });
 
       // Simulated GitHub contribution graph
-      ctx.fillStyle = "#1e293b";
-      ctx.fillRect(25, 520, 462, 220);
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "bold 16px sans-serif";
-      ctx.fillText("GIT ACTIVITY HEATMAP", 45, 555);
+      ctx.fillStyle = "#171720";
+      ctx.fillRect(20, 520, 472, 230);
+      ctx.strokeStyle = "#000000";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(20, 520, 472, 230);
 
-      const gitColors = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"];
+      ctx.fillStyle = "#FFE600";
+      ctx.font = "bold 16px 'JetBrains Mono', monospace";
+      ctx.fillText("GIT ACTIVITY HEATMAP", 36, 555);
+
+      const gitColors = ["#121217", "#006D32", "#00F08B", "#FFE600", "#FF3366"];
       for (let row = 0; row < 5; row++) {
         for (let col = 0; col < 18; col++) {
           const cIdx = (row * 3 + col * 7) % gitColors.length;
           ctx.fillStyle = gitColors[cIdx];
-          ctx.fillRect(45 + col * 23, 580 + row * 24, 18, 18);
+          ctx.fillRect(36 + col * 24, 580 + row * 24, 18, 18);
         }
       }
 
@@ -654,20 +660,9 @@ export default function RoomCanvas({
     ceiling.position.set(0, 5.3, 0);
     scene.add(ceiling);
 
-    // Feature Accent Wall: Acoustic Wood Fluted Slats behind Desk
-    const slatsMat = new THREE.MeshStandardMaterial({
-      map: createAcousticSlatsTexture(),
-      roughness: 0.55,
-      metalness: 0.05,
-    });
-    const acousticWall = new THREE.Mesh(new THREE.BoxGeometry(5.0, 5.2, 0.05), slatsMat);
-    acousticWall.position.set(-1.8, 2.6, -4.98);
-    acousticWall.receiveShadow = true;
-    scene.add(acousticWall);
-
-    // Hidden LED backlight strip behind desk washing up the wood slats
-    const deskLedStrip = new THREE.PointLight("#f59e0b", isLightOn ? 2.5 : 0.4, 4.8);
-    deskLedStrip.position.set(-1.8, 1.6, -2.6);
+    // Warm Architectural Ambient Accent behind workstation desk
+    const deskLedStrip = new THREE.PointLight("#FFE600", isLightOn ? 2.2 : 0.4, 5.0);
+    deskLedStrip.position.set(-1.8, 1.8, -4.6);
     scene.add(deskLedStrip);
 
     // Designer Ceiling Pendant Lamp
@@ -753,26 +748,6 @@ export default function RoomCanvas({
       plantGroup.add(leaf);
     }
     windowGroup.add(plantGroup);
-
-    // 14 Horizontal Venetian Blind Slats (Level and horizontal, rotating around Z to angle the blades open)
-    const blindMat = new THREE.MeshStandardMaterial({ color: "#334155", roughness: 0.5 });
-    for (let s = 0; s < 14; s++) {
-      const slatY = -1.15 + s * 0.18;
-      const slat = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.015, 3.6), blindMat);
-      slat.position.set(0.04, slatY, 0);
-      slat.rotation.z = 0.25; // Rotates blade around Z axis (stays 100% level & horizontal along window!)
-      slat.castShadow = true;
-      windowGroup.add(slat);
-    }
-
-    // Vertical String Ladder Cords
-    const cordMat = new THREE.MeshBasicMaterial({ color: "#64748b" });
-    const cord1 = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 2.5, 8), cordMat);
-    cord1.position.set(0.04, 0, -1.2);
-    windowGroup.add(cord1);
-    const cord2 = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 2.5, 8), cordMat);
-    cord2.position.set(0.04, 0, 1.2);
-    windowGroup.add(cord2);
 
     scene.add(windowGroup);
 
@@ -891,22 +866,30 @@ export default function RoomCanvas({
       subtitle: string,
       w: number,
       h: number,
-      neonColor: string = "#38bdf8"
+      neonColor: string = "#FFE600"
     ) => {
       const frameGroup = new THREE.Group();
       frameGroup.userData = { section: "projects", name: title };
 
-      // 1. Frame outer bezel
+      // 1. Frame outer bezel (Brutalist pitch black solid frame)
       const frameBezel = new THREE.Mesh(
-        new THREE.BoxGeometry(w + 0.12, h + 0.12, 0.06),
+        new THREE.BoxGeometry(w + 0.14, h + 0.14, 0.07),
         new THREE.MeshStandardMaterial({
-          color: "#0f172a",
-          roughness: 0.3,
-          metalness: 0.7,
+          color: "#000000",
+          roughness: 0.2,
+          metalness: 0.1,
         })
       );
       frameBezel.castShadow = true;
       frameGroup.add(frameBezel);
+
+      // 1b. 3D Hard Block Drop Shadow (Physical offset slab behind frame)
+      const shadowSlab = new THREE.Mesh(
+        new THREE.BoxGeometry(w + 0.14, h + 0.14, 0.04),
+        new THREE.MeshBasicMaterial({ color: neonColor })
+      );
+      shadowSlab.position.set(0.04, -0.04, -0.035);
+      frameGroup.add(shadowSlab);
 
       // 2. Picture Canvas Texture
       const artTex = textureLoader.load(imageSrc);
@@ -915,199 +898,195 @@ export default function RoomCanvas({
         new THREE.PlaneGeometry(w, h),
         new THREE.MeshBasicMaterial({ map: artTex })
       );
-      artwork.position.set(0, 0, 0.035);
+      artwork.position.set(0, 0, 0.04);
       frameGroup.add(artwork);
 
-      // 3. Neon LED Backlight Halo
+      // 3. Crisp High-Voltage Accent Border
       const neonHalo = new THREE.Mesh(
-        new THREE.PlaneGeometry(w + 0.22, h + 0.22),
+        new THREE.PlaneGeometry(w + 0.04, h + 0.04),
         new THREE.MeshBasicMaterial({
           color: neonColor,
           transparent: true,
-          opacity: 0.45,
+          opacity: 0.85,
           depthWrite: false,
         })
       );
-      neonHalo.position.set(0, 0, -0.01);
+      neonHalo.position.set(0, 0, 0.038);
       frameGroup.add(neonHalo);
 
-      // 4. Museum Picture Light Fixture on top
+      // 4. Industrial Picture Light Fixture on top
       const lampTube = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.018, 0.018, w * 0.75, 12),
-        new THREE.MeshStandardMaterial({ color: "#cbd5e1", metalness: 0.9, roughness: 0.2 })
+        new THREE.CylinderGeometry(0.02, 0.02, w * 0.8, 12),
+        new THREE.MeshStandardMaterial({ color: "#FFE600", metalness: 0.8, roughness: 0.2 })
       );
       lampTube.rotation.z = Math.PI / 2;
       lampTube.position.set(0, h / 2 + 0.12, 0.14);
       frameGroup.add(lampTube);
 
       const lampArm = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.01, 0.01, 0.14, 8),
-        new THREE.MeshStandardMaterial({ color: "#94a3b8", metalness: 0.8 })
+        new THREE.CylinderGeometry(0.012, 0.012, 0.14, 8),
+        new THREE.MeshStandardMaterial({ color: "#000000", metalness: 0.5 })
       );
       lampArm.rotation.x = Math.PI / 2;
       lampArm.position.set(0, h / 2 + 0.07, 0.07);
       frameGroup.add(lampArm);
 
       // Picture Spotlight
-      const spot = new THREE.PointLight(neonColor, 1.4, 3.2, 1.6);
+      const spot = new THREE.PointLight(neonColor, 1.6, 3.5, 1.6);
       spot.position.set(0, h / 2 + 0.1, 0.2);
       frameGroup.add(spot);
 
-      // 5. Plaque label
+      // 5. Brutalist Plaque label
       const pCanvas = document.createElement("canvas");
       pCanvas.width = 512;
-      pCanvas.height = 100;
+      pCanvas.height = 110;
       const pCtx = pCanvas.getContext("2d")!;
-      pCtx.fillStyle = "#0b1220";
-      pCtx.fillRect(0, 0, 512, 100);
+      pCtx.fillStyle = "#000000";
+      pCtx.fillRect(0, 0, 512, 110);
       pCtx.strokeStyle = neonColor;
-      pCtx.lineWidth = 3;
-      pCtx.strokeRect(3, 3, 506, 94);
-      pCtx.fillStyle = "#ffffff";
-      pCtx.font = "bold 26px sans-serif";
+      pCtx.lineWidth = 6;
+      pCtx.strokeRect(3, 3, 506, 104);
+      pCtx.fillStyle = "#FFE600";
+      pCtx.font = "bold 26px 'Space Grotesk', 'JetBrains Mono', monospace";
       pCtx.textAlign = "center";
-      pCtx.fillText(title, 256, 42);
-      pCtx.fillStyle = neonColor;
-      pCtx.font = "18px sans-serif";
-      pCtx.fillText(subtitle, 256, 78);
+      pCtx.fillText(title.toUpperCase(), 256, 44);
+      pCtx.fillStyle = "#FFFFFF";
+      pCtx.font = "bold 16px 'JetBrains Mono', monospace";
+      pCtx.fillText(subtitle, 256, 82);
       const plaqueTex = new THREE.CanvasTexture(pCanvas);
       const plaqueMesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(w * 0.85, 0.2),
+        new THREE.PlaneGeometry(w * 0.9, 0.22),
         new THREE.MeshBasicMaterial({ map: plaqueTex })
       );
-      plaqueMesh.position.set(0, -h / 2 - 0.14, 0.033);
+      plaqueMesh.position.set(0, -h / 2 - 0.16, 0.045);
       frameGroup.add(plaqueMesh);
 
       return frameGroup;
     };
 
-    // --- RIGHT WALL PROJECT GALLERY (Organized 4-Bay Exhibition Wall) ---
-    // Bay 1: Z = -3.2 (Lounge area)
-    // 1. Cloud POS SaaS (Top)
-    const framePOS = createWallGalleryFrame(
-      "/projects/sample-saas.svg",
-      "Cloud POS & Retail SaaS",
-      "Enterprise Store & Inventory • Next.js 16",
-      1.9,
-      1.2,
-      "#38bdf8"
-    );
-    framePOS.position.set(5.0, 3.6, -3.2);
-    framePOS.rotation.y = -Math.PI / 2;
-    scene.add(framePOS);
-    galleryFrames.push(framePOS);
-
-    // 2. WebGL 3D Architecture (Bottom)
-    const frameTech = createWallGalleryFrame(
-      "/posters/poster-tech.svg",
-      "WebGL 3D Architecture",
-      "Next.js 16 • Three.js • Shaders",
-      1.6,
-      1.0,
-      "#a855f7"
-    );
-    frameTech.position.set(5.0, 1.7, -3.2);
-    frameTech.rotation.y = -Math.PI / 2;
-    scene.add(frameTech);
-    galleryFrames.push(frameTech);
-
-    // Bay 2: Z = -1.0 (Middle open wall)
-    // 3. AI Speech Studio (Top)
-    const frameAi = createWallGalleryFrame(
-      "/projects/sample-ai.svg",
-      "AI Speech & Evaluation Studio",
-      "Dynamic LLM Rubric Engine • Web Audio API",
-      1.9,
-      1.2,
-      "#a855f7"
-    );
-    frameAi.position.set(5.0, 3.6, -1.0);
-    frameAi.rotation.y = -Math.PI / 2;
-    scene.add(frameAi);
-    galleryFrames.push(frameAi);
-
-    // 4. Clean Engineering Code (Bottom)
-    const frameCode = createWallGalleryFrame(
-      "/posters/poster-code.svg",
-      "Type-Safe Engineering",
-      "Strict TypeScript • Clean Architecture",
-      1.6,
-      1.0,
-      "#10b981"
-    );
-    frameCode.position.set(5.0, 1.7, -1.0);
-    frameCode.rotation.y = -Math.PI / 2;
-    scene.add(frameCode);
-    galleryFrames.push(frameCode);
-
-    // Bay 3: Z = 1.3 (Above Bed)
-    // 5. Clean Mobile App (Top)
-    const frameMobile = createWallGalleryFrame(
-      "/projects/sample-mobile.svg",
-      "Clean Mobile Application",
-      "Cross-Platform • Offline Sync • Flutter BLoC",
+    // --- 1. BACK WALL PROJECT SHOWCASE (Flagship Web Applications above Workstation) ---
+    // Haramain Tour Web (Unobstructed view, clear of corner and window)
+    const frameHaramainTour = createWallGalleryFrame(
+      "/haramain_tour.png",
+      "Haramain Tour Web",
+      "Pilgrimage Travel CMS • Next.js",
       1.8,
-      1.2,
-      "#10b981"
+      1.15,
+      "#00D2FF"
     );
-    frameMobile.position.set(5.0, 3.6, 1.3);
-    frameMobile.rotation.y = -Math.PI / 2;
-    scene.add(frameMobile);
-    galleryFrames.push(frameMobile);
+    frameHaramainTour.position.set(-3.3, 3.35, -4.95);
+    scene.add(frameHaramainTour);
+    galleryFrames.push(frameHaramainTour);
 
-    // Bay 4: Z = 3.5 (Bed lounge foot area)
-    // 6. Event Hub & Ticketing (Top)
-    const frameEvent = createWallGalleryFrame(
-      "/projects/sample-event.svg",
-      "Event Hub & Ticketing",
-      "Fast-Pass QR Check-in • Real-time Telemetry",
-      1.8,
-      1.2,
-      "#ec4899"
+    // Juragan Bakso (Grand SaaS POS with live demo)
+    const frameBakso = createWallGalleryFrame(
+      "/bakso_preview.png",
+      "Juragan Bakso — SaaS POS",
+      "si-bakso.vercel.app • Next.js & Midtrans",
+      2.1,
+      1.25,
+      "#FFE600"
     );
-    frameEvent.position.set(5.0, 3.6, 3.5);
-    frameEvent.rotation.y = -Math.PI / 2;
-    scene.add(frameEvent);
-    galleryFrames.push(frameEvent);
+    frameBakso.position.set(-1.1, 3.35, -4.95);
+    scene.add(frameBakso);
+    galleryFrames.push(frameBakso);
 
-    // --- BACK WALL GALLERY (Showcases Featured SaaS & Architecture Blueprint) ---
-    // 7. Featured SaaS App (Grand Featured Showcase)
-    const frameFeatured = createWallGalleryFrame(
-      "/projects/sample-saas.svg",
-      "Cloud POS & Retail SaaS",
-      "Modular Full-Stack Architecture • Next.js & TypeScript",
-      2.4,
-      1.3,
-      "#fbbf24"
-    );
-    frameFeatured.position.set(2.4, 4.3, -5.0);
-    scene.add(frameFeatured);
-    galleryFrames.push(frameFeatured);
-
-    // 8. Software Architecture Blueprint
-    const frameArch = createWallGalleryFrame(
-      "/posters/poster-arch.svg",
-      "Software Architecture Blueprint",
-      "SOLID Principles • Clean Architecture",
-      1.8,
+    // --- 2. RIGHT WALL PROJECT GALLERY (Single Cohesive Eye-Level Museum Row) ---
+    // Bay 1: TangkapIN AI
+    const frameTangkapin = createWallGalleryFrame(
+      "/tangkapin.png",
+      "TangkapIN AI",
+      "Smart Waste Classification • Flutter & PyTorch",
+      1.7,
       1.1,
-      "#06b6d4"
+      "#00F08B"
     );
-    frameArch.position.set(-3.6, 4.3, -5.0);
-    scene.add(frameArch);
-    galleryFrames.push(frameArch);
+    frameTangkapin.position.set(4.95, 3.1, -3.4);
+    frameTangkapin.rotation.y = -Math.PI / 2;
+    scene.add(frameTangkapin);
+    galleryFrames.push(frameTangkapin);
 
-    // --- LEFT WALL (Profile Portrait hanging above Console Table) ---
-    // 9. Lead Developer Profile Portrait (Cleanly centered between window & door!)
+    // Bay 2: AI Mock Interview
+    const frameAiInterview = createWallGalleryFrame(
+      "/ai_interview.png",
+      "AI Mock Interview",
+      "Gemini AI • Audio Streaming • Next.js",
+      1.7,
+      1.1,
+      "#FF3366"
+    );
+    frameAiInterview.position.set(4.95, 3.1, -1.7);
+    frameAiInterview.rotation.y = -Math.PI / 2;
+    scene.add(frameAiInterview);
+    galleryFrames.push(frameAiInterview);
+
+    // Bay 3: TelEvent Platform (Center Exhibition Piece with live demo)
+    const frameTelevent = createWallGalleryFrame(
+      "/televent.png",
+      "TelEvent Telkom University",
+      "televent.vercel.app • Next.js & Event Hub",
+      1.8,
+      1.15,
+      "#00D2FF"
+    );
+    frameTelevent.position.set(4.95, 3.1, 0.0);
+    frameTelevent.rotation.y = -Math.PI / 2;
+    scene.add(frameTelevent);
+    galleryFrames.push(frameTelevent);
+
+    // Bay 4: HaramainQu Mobile
+    const frameHaramainQu = createWallGalleryFrame(
+      "/haramainqu.jpeg",
+      "HaramainQu Mobile",
+      "Umrah & Hajj Offline Guide • Flutter",
+      1.7,
+      1.1,
+      "#00F08B"
+    );
+    frameHaramainQu.position.set(4.95, 3.1, 1.7);
+    frameHaramainQu.rotation.y = -Math.PI / 2;
+    scene.add(frameHaramainQu);
+    galleryFrames.push(frameHaramainQu);
+
+    // Bay 5: Barbershop Booking
+    const frameBarbershop = createWallGalleryFrame(
+      "/barbershop.png",
+      "Barbershop Booking",
+      "Real-time Queue & POS • Laravel",
+      1.7,
+      1.1,
+      "#FFE600"
+    );
+    frameBarbershop.position.set(4.95, 3.1, 3.4);
+    frameBarbershop.rotation.y = -Math.PI / 2;
+    scene.add(frameBarbershop);
+    galleryFrames.push(frameBarbershop);
+
+    // --- 3. LEFT WALL GALLERY (Odoo ERP beside workstation, Profile Portrait beside entrance) ---
+    // Odoo ERP Solutions (Mounted on solid wall section beside workstation desk)
+    const frameOdoo = createWallGalleryFrame(
+      "/odoo.jpeg",
+      "Odoo ERP Solutions",
+      "Enterprise Custom Modules • Python",
+      1.5,
+      1.05,
+      "#8B5CF6"
+    );
+    frameOdoo.position.set(-4.95, 3.1, -4.05);
+    frameOdoo.rotation.y = Math.PI / 2;
+    scene.add(frameOdoo);
+    galleryFrames.push(frameOdoo);
+
+    // Lead Developer Profile Portrait (Mounted above console table with smartphone)
     const frameProfile = createWallGalleryFrame(
-      "/avatar.svg",
-      "Developer Studio",
-      "Full-Stack Web & Mobile Engineering",
+      "/profile.jpeg",
+      "Muhammad Fatih Rahman",
+      "Lead Full-Stack & Mobile Developer",
       1.1,
       1.4,
-      "#38bdf8"
+      "#FFE600"
     );
-    frameProfile.position.set(-5.0, 3.0, 1.4);
+    frameProfile.position.set(-4.95, 3.0, 1.4);
     frameProfile.rotation.y = Math.PI / 2;
     scene.add(frameProfile);
     galleryFrames.push(frameProfile);
@@ -1186,8 +1165,8 @@ export default function RoomCanvas({
       return shelf;
     };
 
-    scene.add(createFloatingShelf(5.0, 2.1, 1.3, 1.6));
-    scene.add(createFloatingShelf(5.0, 2.1, 3.5, 1.6));
+    scene.add(createFloatingShelf(4.95, 1.85, 1.7, 1.5));
+    scene.add(createFloatingShelf(4.95, 1.85, 3.4, 1.5));
 
     // ==========================================
     // INTERACTIVE GROUP 1: WORKSTATION / PC (PROJECTS)
@@ -1481,26 +1460,26 @@ export default function RoomCanvas({
 
     // 1. Architectural Whiteboard mounted FLAT against the Back Wall (Z = -4.96)
     const boardGroup = new THREE.Group();
-    boardGroup.position.set(0.6, 2.5, -4.96);
+    boardGroup.position.set(1.4, 2.4, -4.96);
 
     const boardFrame = new THREE.Mesh(
-      new THREE.BoxGeometry(3.2, 2.0, 0.06),
+      new THREE.BoxGeometry(2.7, 1.85, 0.06),
       new THREE.MeshStandardMaterial({ color: "#334155", metalness: 0.7, roughness: 0.3 })
     );
     boardFrame.castShadow = true;
     boardGroup.add(boardFrame);
 
     const boardMat = new THREE.MeshBasicMaterial({ map: createWhiteboardTexture() });
-    const boardSurface = new THREE.Mesh(new THREE.PlaneGeometry(3.08, 1.88), boardMat);
+    const boardSurface = new THREE.Mesh(new THREE.PlaneGeometry(2.58, 1.73), boardMat);
     boardSurface.position.set(0, 0, 0.035);
     boardGroup.add(boardSurface);
 
     skillsGroup.add(boardGroup);
 
-    // 2. Modern Open Bookshelf (Lemari Buku) tucked flush against Back Wall to the right (X = 3.6, Z = -4.85)
-    // Zero collision with whiteboard (0.6m clear open wall gap between them)!
+    // 2. Modern Open Bookshelf (Lemari Buku) tucked flush against Back Wall to the right (X = 3.7, Z = -4.85)
+    // Zero collision with whiteboard (clean open wall gap between them)!
     const shelfGroup = new THREE.Group();
-    shelfGroup.position.set(3.6, 0, -4.85);
+    shelfGroup.position.set(3.7, 0, -4.85);
 
     const shelfMat = new THREE.MeshStandardMaterial({ color: "#1e1e24", roughness: 0.4 });
     const bookcaseWoodMat = new THREE.MeshStandardMaterial({ color: "#2d3748", roughness: 0.5 });
@@ -1943,7 +1922,7 @@ export default function RoomCanvas({
       {/* 3D WebGL Canvas Container */}
       <div ref={containerRef} className="w-full h-full" />
 
-      {/* Hover Floating Tooltip */}
+      {/* Hover Floating Tooltip (Neo-Brutalist Pop Stamp) */}
       {hoveredSection && !activeSection && (
         <div
           className="fixed pointer-events-none z-40 transition-all duration-150 transform -translate-x-1/2 -translate-y-full mb-3"
@@ -1952,16 +1931,16 @@ export default function RoomCanvas({
             top: `${hoveredSection.y - 18}px`,
           }}
         >
-          <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-surface-900/90 backdrop-blur-xl border border-primary-500/40 shadow-2xl shadow-primary-500/20 text-white animate-fade-in">
+          <div className="flex items-center gap-3 px-4 py-2.5 bg-[#171720] border-3 border-black shadow-[5px_5px_0px_#000] text-white animate-fade-in">
             <span className="text-2xl">{hoveredSection.icon}</span>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-primary-400">
-                {language === "id" ? "Interaksi 3D" : "3D Interaction"}
+              <p className="text-[10px] font-mono font-black uppercase tracking-wider text-[#00F08B]">
+                {"//"} {language === "id" ? "INTERAKSI 3D" : "3D INTERACTION"}
               </p>
-              <h4 className="text-sm font-bold text-white leading-tight">
+              <h4 className="text-xs sm:text-sm font-mono font-black text-white leading-tight uppercase">
                 {hoveredSection.title}
               </h4>
-              <p className="text-[11px] text-surface-300">
+              <p className="text-[11px] font-mono text-zinc-300">
                 {hoveredSection.subtitle}
               </p>
             </div>
@@ -1969,16 +1948,16 @@ export default function RoomCanvas({
         </div>
       )}
 
-      {/* POV & Walking Guidance Banner */}
+      {/* POV & Walking Guidance Banner (Neo-Brutalist Caution Strip) */}
       {!activeSection && isLoaded && (
         <div className="absolute inset-0 pointer-events-none">
-          <div className="hidden sm:block absolute top-24 left-1/2 -translate-x-1/2 pointer-events-auto">
-            <div className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-surface-950/80 backdrop-blur-md border border-white/10 text-xs text-surface-300 shadow-xl">
-              <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <div className="hidden sm:block absolute top-20 left-1/2 -translate-x-1/2 pointer-events-auto">
+            <div className="flex items-center gap-2.5 px-4 py-2 bg-[#FFE600] text-black border-2 border-black shadow-[3px_3px_0px_#000] text-xs font-mono font-black uppercase">
+              <span className="inline-block w-2 h-2 bg-black rounded-none animate-pulse" />
               <span>
                 {language === "id"
-                  ? "🎮 Putar 360°: Drag mouse / [Q][E] / Kursor ke tepi layar • Jalan: [W][A][S][D] • Klik objek untuk jelajah"
-                  : "🎮 360° View: Drag mouse / [Q][E] / Cursor to edge • Walk: [W][A][S][D] • Click objects to explore"}
+                  ? "🎮 PUTAR 360°: DRAG MOUSE / [Q][E] • JALAN: [W][A][S][D] • KLIK OBJEK UNTUK EKSPLORASI"
+                  : "🎮 360° VIEW: DRAG MOUSE / [Q][E] • WALK: [W][A][S][D] • CLICK OBJECTS TO EXPLORE"}
               </span>
             </div>
           </div>
