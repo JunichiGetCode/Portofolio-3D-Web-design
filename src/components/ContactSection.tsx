@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import AnimateOnScroll from "./AnimateOnScroll";
 import { useLanguage } from "@/context/LanguageContext";
+import { portfolioConfig } from "@/config/portfolio.config";
 
 interface ContactSectionProps {
   inModal?: boolean;
@@ -22,7 +23,7 @@ export default function ContactSection({ inModal = false }: ContactSectionProps)
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText("fatihfatihrahman@gmail.com");
+      await navigator.clipboard.writeText(portfolioConfig.personal.email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
@@ -33,7 +34,7 @@ export default function ContactSection({ inModal = false }: ContactSectionProps)
 
   const handleCopyDiscord = async () => {
     try {
-      await navigator.clipboard.writeText("itsmejunichi");
+      await navigator.clipboard.writeText(portfolioConfig.personal.discordUsername);
       setCopiedDiscord(true);
       setTimeout(() => setCopiedDiscord(false), 2500);
     } catch {
@@ -44,7 +45,7 @@ export default function ContactSection({ inModal = false }: ContactSectionProps)
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const mailtoUrl = `mailto:fatihfatihrahman@gmail.com?subject=${encodeURIComponent(
+    const mailtoUrl = `mailto:${portfolioConfig.personal.email}?subject=${encodeURIComponent(
       formData.subject || "Inquiry from Portfolio"
     )}&body=${encodeURIComponent(
       `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
@@ -89,7 +90,7 @@ export default function ContactSection({ inModal = false }: ContactSectionProps)
                   DIRECT INBOX
                 </span>
                 <span className="text-xs text-[#00D2FF] font-mono font-bold">
-                  fatihfatihrahman@gmail.com
+                  {portfolioConfig.personal.email}
                 </span>
               </div>
               <p className="text-xs text-zinc-300 mb-5 leading-relaxed font-medium">
@@ -115,7 +116,7 @@ export default function ContactSection({ inModal = false }: ContactSectionProps)
 
             {/* Direct WhatsApp Card */}
             <a
-              href="https://wa.me/6281275516335?text=Halo%20Fatih,%20saya%20melihat%20portofolio%20Anda%20dan%20tertarik%20untuk%20berdiskusi."
+              href={portfolioConfig.personal.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="block p-6 bg-[#171720] border-3 border-black shadow-[6px_6px_0px_#000] hover:shadow-[9px_9px_0px_#000] hover:-translate-x-1 hover:-translate-y-1 transition-all group"
@@ -128,7 +129,7 @@ export default function ContactSection({ inModal = false }: ContactSectionProps)
                   </span>
                 </div>
                 <span className="text-xs font-mono font-bold text-[#00F08B] group-hover:underline">
-                  +62 812-7551-6335 ↗
+                  {portfolioConfig.personal.phone} ↗
                 </span>
               </div>
               <p className="text-xs text-zinc-400 font-sans">
@@ -139,29 +140,29 @@ export default function ContactSection({ inModal = false }: ContactSectionProps)
             {/* Social Links Row */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               <a
-                href="https://github.com/JunichiGetCode"
+                href={portfolioConfig.personal.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="neo-btn p-3 bg-[#0D0D12] text-white text-xs hover:bg-black hover:text-[#FFE600] text-center"
-                title="GitHub: JunichiGetCode"
+                title="GitHub Profile"
               >
                 GITHUB ↗
               </a>
               <a
-                href="https://www.linkedin.com/in/fatih-rahman/"
+                href={portfolioConfig.personal.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="neo-btn p-3 bg-[#0D0D12] text-white text-xs hover:bg-black hover:text-[#00D2FF] text-center"
-                title="LinkedIn: fatih-rahman"
+                title="LinkedIn Profile"
               >
                 LINKEDIN ↗
               </a>
               <a
-                href="https://www.instagram.com/ffaattihhr"
+                href={portfolioConfig.personal.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="neo-btn p-3 bg-[#0D0D12] text-white text-xs hover:bg-black hover:text-[#FF3366] text-center"
-                title="Instagram: @ffaattihhr"
+                title="Instagram Profile"
               >
                 INSTA ↗
               </a>
@@ -173,7 +174,7 @@ export default function ContactSection({ inModal = false }: ContactSectionProps)
                     ? "bg-[#5865F2] text-white font-black"
                     : "bg-[#0D0D12] text-white hover:bg-black hover:text-[#5865F2]"
                 }`}
-                title="Discord: itsmejunichi (Klik untuk salin username)"
+                title={`Discord: ${portfolioConfig.personal.discordUsername}`}
               >
                 {copiedDiscord ? "COPIED! ✓" : "DISCORD 📋"}
               </button>
@@ -182,7 +183,7 @@ export default function ContactSection({ inModal = false }: ContactSectionProps)
             {copiedDiscord && (
               <div className="p-2.5 bg-[#5865F2] text-white font-mono text-xs font-black border-2 border-black shadow-[3px_3px_0px_#000] text-center animate-fade-in flex items-center justify-center gap-2">
                 <span>✓</span>
-                <span>USERNAME DISCORD &quot;itsmejunichi&quot; BERHASIL DISALIN!</span>
+                <span>DISCORD &quot;{portfolioConfig.personal.discordUsername}&quot; COPIED!</span>
               </div>
             )}
             </AnimateOnScroll>

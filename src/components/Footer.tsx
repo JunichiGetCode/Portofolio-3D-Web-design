@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
+import { portfolioConfig } from "@/config/portfolio.config";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -11,7 +12,7 @@ export default function Footer() {
 
   const handleCopyDiscord = async () => {
     try {
-      await navigator.clipboard.writeText("itsmejunichi");
+      await navigator.clipboard.writeText(portfolioConfig.personal.discordUsername);
       setCopiedDiscord(true);
       setTimeout(() => setCopiedDiscord(false), 2500);
     } catch {
@@ -30,14 +31,15 @@ export default function Footer() {
               <div className="w-8 h-8 bg-[#FFE600] border-2 border-black shadow-[2px_2px_0px_#000] flex items-center justify-center p-0.5">
                 <Image
                   src="/logo-mark.svg"
-                  alt="Fatih.dev Logo"
+                  alt="Portfolio Logo"
                   width={24}
                   height={24}
                   className="w-full h-full object-contain"
                 />
               </div>
               <span className="font-mono font-black text-sm text-white tracking-tight uppercase group-hover:text-[#FFE600] transition-colors">
-                FATIH<span className="text-[#FFE600]">.DEV</span>
+                {portfolioConfig.personal.brandName}
+                <span className="text-[#FFE600]">{portfolioConfig.personal.brandSuffix}</span>
               </span>
             </a>
             <p className="text-xs text-zinc-400 font-mono max-w-sm text-center md:text-left mt-1">
@@ -48,41 +50,41 @@ export default function Footer() {
           {/* Social Links Row */}
           <div className="flex items-center gap-2">
             <a
-              href="https://github.com/JunichiGetCode"
+              href={portfolioConfig.personal.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="px-2.5 py-1.5 bg-[#171720] border-2 border-black shadow-[2px_2px_0px_#000] text-xs font-mono font-bold text-white hover:bg-[#FFE600] hover:text-black hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all"
-              title="GitHub: JunichiGetCode"
+              title="GitHub"
             >
               GH ↗
             </a>
             <a
-              href="https://www.linkedin.com/in/fatih-rahman/"
+              href={portfolioConfig.personal.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="px-2.5 py-1.5 bg-[#171720] border-2 border-black shadow-[2px_2px_0px_#000] text-xs font-mono font-bold text-white hover:bg-[#00D2FF] hover:text-black hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all"
-              title="LinkedIn: fatih-rahman"
+              title="LinkedIn"
             >
               IN ↗
             </a>
             <a
-              href="https://www.instagram.com/ffaattihhr"
+              href={portfolioConfig.personal.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="px-2.5 py-1.5 bg-[#171720] border-2 border-black shadow-[2px_2px_0px_#000] text-xs font-mono font-bold text-white hover:bg-[#FF3366] hover:text-white hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all"
-              title="Instagram: @ffaattihhr"
+              title="Instagram"
             >
               IG ↗
             </a>
             <button
               type="button"
               onClick={handleCopyDiscord}
-              className={`px-2.5 py-1.5 border-2 border-black shadow-[2px_2px_0px_#000] text-xs font-mono font-bold transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 ${
+              className={`px-2.5 py-1.5 border-2 border-black shadow-[2px_2px_0px_#000] text-xs font-mono font-bold transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 cursor-pointer ${
                 copiedDiscord
                   ? "bg-[#5865F2] text-white"
                   : "bg-[#171720] text-white hover:bg-[#5865F2]"
               }`}
-              title="Discord: itsmejunichi (Klik untuk salin username)"
+              title={`Discord: ${portfolioConfig.personal.discordUsername}`}
             >
               {copiedDiscord ? "COPIED! ✓" : "DC 📋"}
             </button>
@@ -91,10 +93,10 @@ export default function Footer() {
           {/* Copyright & Stack Stamp */}
           <div className="text-center md:text-right">
             <p className="text-xs font-mono font-bold text-zinc-300 uppercase">
-              &copy; {currentYear} MUHAMMAD FATIH RAHMAN. {data.footer.rights}
+              &copy; {currentYear} {portfolioConfig.personal.name.toUpperCase()}. {data.footer.rights}
             </p>
             <p className="text-[11px] font-mono text-zinc-500 mt-1">
-              BUILT WITH NEXT.JS 16, REACT 19 & THREE.JS // NEO-BRUTALISM EDITION
+              BUILT WITH NEXT.JS 16, REACT 19 & THREE.JS {"//"} NEO-BRUTALISM EDITION
             </p>
           </div>
 

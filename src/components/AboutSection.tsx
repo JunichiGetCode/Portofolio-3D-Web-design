@@ -5,6 +5,7 @@ import Image from "next/image";
 import AnimateOnScroll from "./AnimateOnScroll";
 import Counter from "./Counter";
 import { useLanguage } from "@/context/LanguageContext";
+import { portfolioConfig } from "@/config/portfolio.config";
 
 interface AboutSectionProps {
   inModal?: boolean;
@@ -115,8 +116,8 @@ export default function AboutSection({ inModal = false }: AboutSectionProps) {
                 <div className="relative border-3 border-black bg-[#171720] overflow-hidden">
                   <div className="relative w-full h-[340px] sm:h-[390px]">
                     <Image
-                      src="/odoo.jpeg"
-                      alt="Muhammad Fatih Rahman at work"
+                      src={portfolioConfig.personal.avatar}
+                      alt={portfolioConfig.personal.name}
                       fill
                       className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
                       sizes="(max-width: 1024px) 100vw, 450px"
@@ -126,14 +127,14 @@ export default function AboutSection({ inModal = false }: AboutSectionProps) {
                     <div className="absolute bottom-0 left-0 right-0 p-4 bg-black text-white border-t-3 border-black">
                       <div className="flex items-center justify-between mb-1">
                         <h3 className="text-base font-mono font-black text-[#FFE600] uppercase tracking-wide">
-                          M. Fatih Rahman
+                          {portfolioConfig.personal.name}
                         </h3>
                         <span className="px-2 py-0.5 bg-[#00F08B] text-black font-mono text-[10px] font-black uppercase border border-black">
-                          INFO SYSTEMS
+                          OPEN SOURCE
                         </span>
                       </div>
                       <p className="text-xs text-zinc-300 font-mono">
-                        TELKOM UNIVERSITY JAKARTA
+                        {portfolioConfig.personal.institution}
                       </p>
                     </div>
                   </div>
@@ -401,7 +402,7 @@ export default function AboutSection({ inModal = false }: AboutSectionProps) {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
               <div className="text-center p-3 bg-white border-2 border-black shadow-[3px_3px_0px_#000]">
                 <div className="text-3xl sm:text-4xl font-black text-black font-mono mb-1">
-                  <Counter end={7} suffix="+" />
+                  <Counter end={portfolioConfig.projects.length} suffix="+" />
                 </div>
                 <p className="text-xs font-mono font-bold uppercase text-black">{data.about.stats.projects}</p>
               </div>

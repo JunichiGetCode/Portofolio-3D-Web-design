@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { SectionType } from "./RoomCanvas";
+import { portfolioConfig } from "@/config/portfolio.config";
 
 interface RoomHUDProps {
   activeSection: SectionType;
@@ -49,7 +50,7 @@ export default function RoomHUD({
           <div className="w-9 h-9 bg-[#FFE600] border-2 border-black shadow-[2px_2px_0px_#000] flex items-center justify-center p-0.5 flex-shrink-0">
             <Image
               src="/logo-mark.svg"
-              alt="Fatih.dev Logo"
+              alt={`${portfolioConfig.personal.name} Logo`}
               width={30}
               height={30}
               className="object-contain"
@@ -58,14 +59,14 @@ export default function RoomHUD({
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xs sm:text-sm font-mono font-black text-white uppercase tracking-tight">
-                M. Fatih Rahman
+                {portfolioConfig.personal.name}
               </span>
               <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 bg-[#00F08B] text-black border border-black font-mono text-[9px] font-black uppercase">
-                3D POV v2.0
+                {portfolioConfig.room.badge}
               </span>
             </div>
             <p className="text-[10px] font-mono text-[#00D2FF] font-bold">
-              FULL-STACK & MOBILE
+              {portfolioConfig.personal.role}
             </p>
           </div>
         </div>

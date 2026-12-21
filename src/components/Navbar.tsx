@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
+import { portfolioConfig } from "@/config/portfolio.config";
 
 interface NavItem {
   href: string;
@@ -86,7 +87,7 @@ export default function Navbar() {
           <div className="w-9 h-9 sm:w-10 sm:h-10 bg-[#FFE600] border-2 sm:border-3 border-black shadow-[3px_3px_0px_#000] flex items-center justify-center p-1 transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:shadow-[5px_5px_0px_#000]">
             <Image
               src="/logo-mark.svg"
-              alt="Fatih.dev Logo"
+              alt={`${portfolioConfig.personal.brandName}${portfolioConfig.personal.brandSuffix} Logo`}
               width={32}
               height={32}
               className="w-full h-full object-contain"
@@ -95,10 +96,11 @@ export default function Navbar() {
           </div>
           <div className="flex flex-col">
             <span className="font-mono font-black text-base sm:text-lg text-white tracking-tight leading-none group-hover:text-[#FFE600] transition-colors">
-              FATIH<span className="text-[#FFE600]">.DEV</span>
+              {portfolioConfig.personal.brandName}
+              <span className="text-[#FFE600]">{portfolioConfig.personal.brandSuffix}</span>
             </span>
             <span className="text-[10px] font-mono font-bold tracking-widest text-[#00F08B] uppercase leading-tight mt-0.5">
-              [FULLSTACK // 3D]
+              [FULLSTACK {"//"} 3D]
             </span>
           </div>
         </a>

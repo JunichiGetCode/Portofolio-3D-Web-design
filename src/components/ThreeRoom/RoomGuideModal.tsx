@@ -68,8 +68,8 @@ export default function RoomGuideModal({
       badge: isId ? "INTERAKTIF" : "INTERACTIVE",
       badgeBg: "bg-[#FFE600]",
       desc: isId
-        ? "Klik kasur untuk membuka bagian Tentang Saya — berisi biografi lengkap Muhammad Fatih Rahman, 2+ tahun pengalaman, perjalanan & pendidikan."
-        : "Click the bed to open About Me — covering biography, 2+ years of experience, education timeline, and development principles.",
+        ? "Klik kasur untuk membuka bagian Tentang Saya — berisi biografi lengkap, pengalaman, perjalanan & prinsip engineering."
+        : "Click the bed to open About Me — covering biography, experience, timeline, and development principles.",
       action: isId ? "Membuka: Tentang Saya" : "Opens: About Me & Bio",
     },
     {

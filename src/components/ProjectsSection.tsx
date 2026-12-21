@@ -19,52 +19,19 @@ interface ProjectsSectionProps {
   inModal?: boolean;
 }
 
-const projectMetaMap: Record<string, ProjectAssetMeta> = {
-  haramainqu: {
-    image: "/haramainqu.jpeg",
-    techStack: ["Flutter", "Dart", "Clean Architecture", "Dio REST API"],
-    categoryTag: "MOBILE (FLUTTER)",
-    accentColor: "#00D2FF",
-  },
-  tangkapin: {
-    image: "/tangkapin.png",
-    techStack: ["Vue.js 3", "Inertia.js", "Laravel", "PostgreSQL", "Midtrans"],
-    categoryTag: "VILT STACK WEB",
-    accentColor: "#00F08B",
-  },
-  bakso: {
-    image: "/bakso_preview.png",
-    techStack: ["Next.js 14", "React 18", "MySQL2", "Tailwind CSS", "WhatsApp API"],
-    categoryTag: "E-COMMERCE WEB",
-    liveUrl: "https://si-bakso.vercel.app",
-    accentColor: "#FFE600",
-  },
-  "ai-interview": {
-    image: "/ai_interview.png",
-    techStack: ["React 18", "TypeScript", "Ruby on Rails", "WebSocket", "Redis"],
-    categoryTag: "AI & WEBSOCKET",
-    accentColor: "#FF3366",
-  },
-  "haramain-tour": {
-    image: "/haramain_tour.png",
-    techStack: ["Laravel", "PHP", "Midtrans", "REST API", "Google OAuth"],
-    categoryTag: "ENTERPRISE SAAS",
-    accentColor: "#00F08B",
-  },
-  televent: {
-    image: "/televent.png",
-    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
-    categoryTag: "CAMPUS PLATFORM",
-    liveUrl: "https://televent.vercel.app",
-    accentColor: "#00D2FF",
-  },
-  barbershop: {
-    image: "/barbershop.png",
-    techStack: ["Laravel", "Point of Sale", "Chart.js", "MySQL"],
-    categoryTag: "POS OPERATIONS",
-    accentColor: "#FFE600",
-  },
-};
+const ACCENT_PALETTE = ["#FFE600", "#00D2FF", "#00F08B", "#FF3366"];
+
+function getProjectMeta(project: ProjectItem, index: number): ProjectAssetMeta {
+  return {
+    image: project.image || "/projects/sample-saas.svg",
+    techStack: project.caseStudy?.architecture?.length
+      ? project.caseStudy.architecture
+      : ["Next.js", "TypeScript"],
+    categoryTag: project.category === "mobile" ? "MOBILE APP" : "FULL-STACK WEB",
+    liveUrl: project.liveUrl,
+    accentColor: ACCENT_PALETTE[index % ACCENT_PALETTE.length],
+  };
+}
 
 export default function ProjectsSection({ inModal = false }: ProjectsSectionProps) {
   const { data, language } = useLanguage();
@@ -80,6 +47,9 @@ export default function ProjectsSection({ inModal = false }: ProjectsSectionProp
   const progressBarRef = useRef<HTMLDivElement>(null);
   const maxTranslateRef = useRef(0);
   const activeIndexRef = useRef(0);
+
+  const mobileCount = data.projects.items.filter((i) => i.category === "mobile").length;
+  const webCount = data.projects.items.filter((i) => i.category === "web").length;
 
   const filteredProjects = data.projects.items.filter((item) => {
     if (activeFilter === "all") return true;
@@ -238,12 +208,7 @@ export default function ProjectsSection({ inModal = false }: ProjectsSectionProp
   };
 
   const renderProjectCard = (project: ProjectItem, index: number, compactHorizontal = false) => {
-    const meta = projectMetaMap[project.id] || {
-      image: "/profile.jpeg",
-      techStack: ["Next.js", "TypeScript"],
-      categoryTag: "FULL-STACK",
-      accentColor: "#FFE600",
-    };
+    const meta = getProjectMeta(project, index);
 
     const isFocused = compactHorizontal && activeIndex === index;
 
@@ -434,7 +399,7 @@ export default function ProjectsSection({ inModal = false }: ProjectsSectionProp
                       : "bg-[#171720] text-zinc-300 hover:text-white"
                   }`}
                 >
-                  {data.projects.filterMobile} (1)
+                  {data.projects.filterMobile} ({mobileCount})
                 </button>
                 <button
                   onClick={() => handleFilterChange("web")}
@@ -444,7 +409,7 @@ export default function ProjectsSection({ inModal = false }: ProjectsSectionProp
                       : "bg-[#171720] text-zinc-300 hover:text-white"
                   }`}
                 >
-                  {data.projects.filterWeb} (6)
+                  {data.projects.filterWeb} ({webCount})
                 </button>
               </div>
             </div>
@@ -543,7 +508,7 @@ export default function ProjectsSection({ inModal = false }: ProjectsSectionProp
         {/* Case Study Modal */}
         <ProjectModal
           project={selectedProject}
-          imageSrc={selectedProject ? projectMetaMap[selectedProject.id]?.image : undefined}
+          imageSrc={selectedProject?.image}
           onClose={() => setSelectedProject(null)}
         />
       </section>
@@ -596,7 +561,7 @@ export default function ProjectsSection({ inModal = false }: ProjectsSectionProp
                 : "bg-[#171720] text-zinc-300 hover:text-white"
             }`}
           >
-            {data.projects.filterMobile} (1)
+            {data.projects.filterMobile} ({mobileCount})
           </button>
           <button
             onClick={() => handleFilterChange("web")}
@@ -606,7 +571,7 @@ export default function ProjectsSection({ inModal = false }: ProjectsSectionProp
                 : "bg-[#171720] text-zinc-300 hover:text-white"
             }`}
           >
-            {data.projects.filterWeb} (6)
+            {data.projects.filterWeb} ({webCount})
           </button>
         </div>
 
@@ -644,7 +609,7 @@ export default function ProjectsSection({ inModal = false }: ProjectsSectionProp
       {/* Case Study Modal */}
       <ProjectModal
         project={selectedProject}
-        imageSrc={selectedProject ? projectMetaMap[selectedProject.id]?.image : undefined}
+        imageSrc={selectedProject?.image}
         onClose={() => setSelectedProject(null)}
       />
     </section>

@@ -10,6 +10,7 @@ import {
   createDigitalClockTexture,
   createSoftParticleTexture,
 } from "./roomTextures";
+import { portfolioConfig } from "@/config/portfolio.config";
 
 export type SectionType = "projects" | "about" | "skills" | "contact" | "light" | null;
 
@@ -373,19 +374,19 @@ export default function RoomCanvas({
       // Tab File Title
       ctx.fillStyle = "#FFE600";
       ctx.font = "bold 16px 'Space Grotesk', 'JetBrains Mono', monospace";
-      ctx.fillText("[FATIH.DEV // CORE ARCHITECTURE]", 110, 31);
+      ctx.fillText(`[${portfolioConfig.personal.brandName}${portfolioConfig.personal.brandSuffix} // CORE ARCHITECTURE]`, 110, 31);
 
       const lines = [
-        { text: "import { LeadDeveloper } from '@fatih/profile';", color: "#FF3366" },
-        { text: "import { Flutter, NextJs, Laravel, PostgreSQL } from '@tech/core';", color: "#00D2FF" },
+        { text: "import { LeadDeveloper } from '@/config/portfolio';", color: "#FF3366" },
+        { text: "import { NextJs, ThreeJs, Flutter, TypeScript } from '@tech/core';", color: "#00D2FF" },
         { text: "", color: "" },
         { text: "export const developer: LeadDeveloper = {", color: "#FFE600" },
-        { text: "  name: 'Muhammad Fatih Rahman',", color: "#FFFFFF" },
-        { text: "  institution: 'Telkom University Jakarta',", color: "#00F08B" },
-        { text: "  experience: '2+ Years Production Delivery',", color: "#00F08B" },
-        { text: "  featuredProjects: ['HaramainQu', 'TangkapIN', 'Juragan Bakso', 'AI Interview'],", color: "#00D2FF" },
-        { text: "  architecture: 'Clean Architecture, High-Throughput APIs, Idempotent Payments',", color: "#FFE600" },
-        { text: "  mindset: 'Anti-AI-Slop // Pure Engineered Impact & Clean Code',", color: "#FF3366" },
+        { text: `  name: '${portfolioConfig.personal.name}',`, color: "#FFFFFF" },
+        { text: `  role: '${portfolioConfig.personal.role}',`, color: "#00F08B" },
+        { text: "  experience: 'Production Ready & Open Source',", color: "#00F08B" },
+        { text: "  featuredProjects: ['Cloud POS SaaS', 'Clean Mobile App', 'AI Studio'],", color: "#00D2FF" },
+        { text: "  architecture: 'Clean Architecture, 60FPS WebGL & Scroll Pinning',", color: "#FFE600" },
+        { text: "  mindset: 'Neo-Brutalism // Pure Engineered Impact & Clean Code',", color: "#FF3366" },
         { text: "};", color: "#FFE600" },
         { text: "", color: "" },
         { text: "export default async function architectSolutions() {", color: "#00D2FF" },
@@ -965,123 +966,122 @@ export default function RoomCanvas({
     };
 
     // --- 1. BACK WALL PROJECT SHOWCASE (Flagship Web Applications above Workstation) ---
-    // Haramain Tour Web (Unobstructed view, clear of corner and window)
-    const frameHaramainTour = createWallGalleryFrame(
-      "/haramain_tour.png",
-      "Haramain Tour Web",
-      "Pilgrimage Travel CMS • Next.js",
+    // Architecture Blueprint Poster (Unobstructed view, clear of corner and window)
+    const frameArch = createWallGalleryFrame(
+      "/posters/poster-arch.svg",
+      "Software Architecture Blueprint",
+      "SOLID Principles • Clean Architecture",
       1.8,
       1.15,
       "#00D2FF"
     );
-    frameHaramainTour.position.set(-3.3, 3.35, -4.95);
-    scene.add(frameHaramainTour);
-    galleryFrames.push(frameHaramainTour);
+    frameArch.position.set(-3.3, 3.35, -4.95);
+    scene.add(frameArch);
+    galleryFrames.push(frameArch);
 
-    // Juragan Bakso (Grand SaaS POS with live demo)
-    const frameBakso = createWallGalleryFrame(
-      "/bakso_preview.png",
-      "Juragan Bakso — SaaS POS",
-      "si-bakso.vercel.app • Next.js & Midtrans",
+    // Cloud POS & Retail SaaS (Featured Flagship Showcase)
+    const frameCloudPos = createWallGalleryFrame(
+      "/projects/sample-saas.svg",
+      "Cloud POS & Retail SaaS",
+      "Modular Full-Stack Architecture • Next.js & TypeScript",
       2.1,
       1.25,
       "#FFE600"
     );
-    frameBakso.position.set(-1.1, 3.35, -4.95);
-    scene.add(frameBakso);
-    galleryFrames.push(frameBakso);
+    frameCloudPos.position.set(-1.1, 3.35, -4.95);
+    scene.add(frameCloudPos);
+    galleryFrames.push(frameCloudPos);
 
     // --- 2. RIGHT WALL PROJECT GALLERY (Single Cohesive Eye-Level Museum Row) ---
-    // Bay 1: TangkapIN AI
-    const frameTangkapin = createWallGalleryFrame(
-      "/tangkapin.png",
-      "TangkapIN AI",
-      "Smart Waste Classification • Flutter & PyTorch",
+    // Bay 1: Cloud POS SaaS
+    const framePos = createWallGalleryFrame(
+      "/projects/sample-saas.svg",
+      "Enterprise Retail Suite",
+      "Sub-100ms Inventory • PostgreSQL & Redis",
       1.7,
       1.1,
       "#00F08B"
     );
-    frameTangkapin.position.set(4.95, 3.1, -3.4);
-    frameTangkapin.rotation.y = -Math.PI / 2;
-    scene.add(frameTangkapin);
-    galleryFrames.push(frameTangkapin);
+    framePos.position.set(4.95, 3.1, -3.4);
+    framePos.rotation.y = -Math.PI / 2;
+    scene.add(framePos);
+    galleryFrames.push(framePos);
 
-    // Bay 2: AI Mock Interview
-    const frameAiInterview = createWallGalleryFrame(
-      "/ai_interview.png",
-      "AI Mock Interview",
-      "Gemini AI • Audio Streaming • Next.js",
+    // Bay 2: AI Speech Studio
+    const frameAiStudio = createWallGalleryFrame(
+      "/projects/sample-ai.svg",
+      "AI Speech & Evaluation Studio",
+      "Dynamic LLM Rubric Engine • Web Audio API",
       1.7,
       1.1,
       "#FF3366"
     );
-    frameAiInterview.position.set(4.95, 3.1, -1.7);
-    frameAiInterview.rotation.y = -Math.PI / 2;
-    scene.add(frameAiInterview);
-    galleryFrames.push(frameAiInterview);
+    frameAiStudio.position.set(4.95, 3.1, -1.7);
+    frameAiStudio.rotation.y = -Math.PI / 2;
+    scene.add(frameAiStudio);
+    galleryFrames.push(frameAiStudio);
 
-    // Bay 3: TelEvent Platform (Center Exhibition Piece with live demo)
-    const frameTelevent = createWallGalleryFrame(
-      "/televent.png",
-      "TelEvent Telkom University",
-      "televent.vercel.app • Next.js & Event Hub",
+    // Bay 3: Event Hub Platform (Center Exhibition Piece)
+    const frameEventHub = createWallGalleryFrame(
+      "/projects/sample-event.svg",
+      "Event Hub & Ticketing Portal",
+      "Fast-Pass QR Check-In • Next.js & Redis",
       1.8,
       1.15,
       "#00D2FF"
     );
-    frameTelevent.position.set(4.95, 3.1, 0.0);
-    frameTelevent.rotation.y = -Math.PI / 2;
-    scene.add(frameTelevent);
-    galleryFrames.push(frameTelevent);
+    frameEventHub.position.set(4.95, 3.1, 0.0);
+    frameEventHub.rotation.y = -Math.PI / 2;
+    scene.add(frameEventHub);
+    galleryFrames.push(frameEventHub);
 
-    // Bay 4: HaramainQu Mobile
-    const frameHaramainQu = createWallGalleryFrame(
-      "/haramainqu.jpeg",
-      "HaramainQu Mobile",
-      "Umrah & Hajj Offline Guide • Flutter",
+    // Bay 4: Clean Mobile App
+    const frameMobileApp = createWallGalleryFrame(
+      "/projects/sample-mobile.svg",
+      "Clean Mobile Application",
+      "Cross-Platform • Offline Sync • Flutter BLoC",
       1.7,
       1.1,
       "#00F08B"
     );
-    frameHaramainQu.position.set(4.95, 3.1, 1.7);
-    frameHaramainQu.rotation.y = -Math.PI / 2;
-    scene.add(frameHaramainQu);
-    galleryFrames.push(frameHaramainQu);
+    frameMobileApp.position.set(4.95, 3.1, 1.7);
+    frameMobileApp.rotation.y = -Math.PI / 2;
+    scene.add(frameMobileApp);
+    galleryFrames.push(frameMobileApp);
 
-    // Bay 5: Barbershop Booking
-    const frameBarbershop = createWallGalleryFrame(
-      "/barbershop.png",
-      "Barbershop Booking",
-      "Real-time Queue & POS • Laravel",
+    // Bay 5: WebGL 3D Architecture Poster
+    const frameTechPoster = createWallGalleryFrame(
+      "/posters/poster-tech.svg",
+      "WebGL 3D Architecture",
+      "Next.js 16 • Three.js • Shaders",
       1.7,
       1.1,
       "#FFE600"
     );
-    frameBarbershop.position.set(4.95, 3.1, 3.4);
-    frameBarbershop.rotation.y = -Math.PI / 2;
-    scene.add(frameBarbershop);
-    galleryFrames.push(frameBarbershop);
+    frameTechPoster.position.set(4.95, 3.1, 3.4);
+    frameTechPoster.rotation.y = -Math.PI / 2;
+    scene.add(frameTechPoster);
+    galleryFrames.push(frameTechPoster);
 
-    // --- 3. LEFT WALL GALLERY (Odoo ERP beside workstation, Profile Portrait beside entrance) ---
-    // Odoo ERP Solutions (Mounted on solid wall section beside workstation desk)
-    const frameOdoo = createWallGalleryFrame(
-      "/odoo.jpeg",
-      "Odoo ERP Solutions",
-      "Enterprise Custom Modules • Python",
+    // --- 3. LEFT WALL GALLERY (Type-Safe Poster beside workstation, Profile Portrait beside entrance) ---
+    const frameCodePoster = createWallGalleryFrame(
+      "/posters/poster-code.svg",
+      "Type-Safe Engineering",
+      "Strict TypeScript • Clean Architecture",
       1.5,
       1.05,
       "#8B5CF6"
     );
-    frameOdoo.position.set(-4.95, 3.1, -4.05);
-    frameOdoo.rotation.y = Math.PI / 2;
-    scene.add(frameOdoo);
-    galleryFrames.push(frameOdoo);
+    frameCodePoster.position.set(-4.95, 3.1, -4.05);
+    frameCodePoster.rotation.y = Math.PI / 2;
+    scene.add(frameCodePoster);
+    galleryFrames.push(frameCodePoster);
 
     // Lead Developer Profile Portrait (Mounted above console table with smartphone)
     const frameProfile = createWallGalleryFrame(
-      "/profile.jpeg",
-      "Muhammad Fatih Rahman",
-      "Lead Full-Stack & Mobile Developer",
+      portfolioConfig.personal.avatar,
+      portfolioConfig.personal.name,
+      portfolioConfig.personal.role,
       1.1,
       1.4,
       "#FFE600"

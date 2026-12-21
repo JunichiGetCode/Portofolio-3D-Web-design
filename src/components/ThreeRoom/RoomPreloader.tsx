@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState, useCallback, useMemo } from "react";
 import * as THREE from "three";
+import { portfolioConfig } from "@/config/portfolio.config";
 
 interface RoomPreloaderProps {
   onComplete: () => void;
@@ -370,11 +371,11 @@ export default function RoomPreloader({
         {/* Left: Brand Identity & Live Diagnostics */}
         <div className="flex items-center gap-3">
           <div className="flex items-center justify-center w-10 h-10 bg-[#FFE600] border-2 border-black shadow-[2px_2px_0px_#000] font-mono font-black text-sm text-black">
-            MFR
+            {portfolioConfig.personal.brandName.slice(0, 3)}
           </div>
           <div className="hidden sm:flex flex-col">
             <span className="text-xs font-mono font-black text-white tracking-wider uppercase">
-              Muhammad Fatih Rahman
+              {portfolioConfig.personal.name}
             </span>
             <div className="flex items-center gap-2 text-[10px] font-mono font-bold text-[#00F08B]">
               <span className="w-2 h-2 bg-[#00F08B] border border-black animate-pulse" />
@@ -437,12 +438,12 @@ export default function RoomPreloader({
 
           {/* User Authentic Name */}
           <h1 className="text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-white mb-2 leading-tight font-sans">
-            MUHAMMAD FATIH RAHMAN
+            {portfolioConfig.personal.name}
           </h1>
 
-          {/* Subtitle / Role & University */}
+          {/* Subtitle / Role & Institution */}
           <p className="text-xs sm:text-sm font-mono font-bold tracking-wider uppercase text-[#00D2FF] mb-4">
-            Full-Stack & Mobile Developer <span className="text-white">•</span> Telkom University Jakarta
+            {portfolioConfig.personal.role} <span className="text-white">•</span> {portfolioConfig.personal.institution}
           </p>
 
           {/* Intro Description */}
@@ -537,19 +538,19 @@ export default function RoomPreloader({
       {/* FOOTER: System Tech Stack Specs & University Accreditation */}
       <footer className="relative z-20 flex flex-col sm:flex-row items-center justify-between px-6 sm:px-10 py-5 text-[11px] font-mono text-surface-400 border-t border-white/5 backdrop-blur-md bg-surface-950/40 gap-2">
         <div className="flex items-center gap-2">
-          <span>Sistem Informasi • Telkom University Jakarta</span>
+          <span>{portfolioConfig.personal.institution}</span>
         </div>
         <div className="flex items-center gap-3 text-surface-500">
           <span>Three.js WebGL</span>
           <span>•</span>
-          <span>Next.js 15 (Turbopack)</span>
+          <span>Next.js 16 (Turbopack)</span>
           <span>•</span>
-          <span>Tailwind CSS</span>
+          <span>Tailwind CSS v4</span>
           <span>•</span>
           <span>TypeScript</span>
         </div>
         <div className="text-surface-400">
-          © {new Date().getFullYear()} Muhammad Fatih Rahman
+          © {new Date().getFullYear()} {portfolioConfig.personal.name}
         </div>
       </footer>
     </div>

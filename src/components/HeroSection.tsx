@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Typewriter from "./Typewriter";
 import { useLanguage } from "@/context/LanguageContext";
+import { portfolioConfig } from "@/config/portfolio.config";
 
 export default function HeroSection() {
   const { data, language } = useLanguage();
@@ -170,32 +171,32 @@ export default function HeroSection() {
                   {/* Hard Drop-Block Shadow Plate */}
                   <div className="absolute inset-0 bg-[#00D2FF] border-3 border-black translate-x-3 translate-y-3 sm:translate-x-4 sm:translate-y-4" />
 
-                  {/* Main Card */}
-                  <div className="relative w-64 h-64 sm:w-76 sm:h-76 md:w-84 md:h-84 bg-white border-3 border-black overflow-hidden">
-                    <Image
-                      src="/profile.jpeg"
-                      alt="Muhammad Fatih Rahman"
-                      fill
-                      className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
-                      priority
-                      sizes="(max-width: 640px) 256px, (max-width: 768px) 304px, 336px"
-                    />
+              {/* Main Card */}
+              <div className="relative w-64 h-64 sm:w-76 sm:h-76 md:w-84 md:h-84 bg-[#171720] border-3 border-black overflow-hidden">
+                <Image
+                  src={portfolioConfig.personal.avatar}
+                  alt={portfolioConfig.personal.name}
+                  fill
+                  className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                  priority
+                  sizes="(max-width: 640px) 256px, (max-width: 768px) 304px, 336px"
+                />
 
-                    {/* Bottom Label Bar */}
-                    <div className="absolute bottom-0 left-0 right-0 p-3 bg-black text-white border-t-3 border-black flex items-center justify-between">
-                      <div>
-                        <p className="text-xs font-black font-mono uppercase tracking-wider text-[#FFE600]">
-                          M. Fatih Rahman
-                        </p>
-                        <p className="text-[10px] font-mono text-zinc-300">
-                          TELKOM UNIVERSITY
-                        </p>
-                      </div>
-                      <span className="px-2 py-0.5 bg-[#00F08B] text-black font-mono text-[9px] font-black uppercase border border-black">
-                        VERIFIED
-                      </span>
-                    </div>
+                {/* Bottom Label Bar */}
+                <div className="absolute bottom-0 left-0 right-0 p-3 bg-black text-white border-t-3 border-black flex items-center justify-between">
+                  <div>
+                    <p className="text-xs font-black font-mono uppercase tracking-wider text-[#FFE600]">
+                      {portfolioConfig.personal.name}
+                    </p>
+                    <p className="text-[10px] font-mono text-zinc-300 truncate max-w-[160px]">
+                      {portfolioConfig.personal.institution}
+                    </p>
                   </div>
+                  <span className="px-2 py-0.5 bg-[#00F08B] text-black font-mono text-[9px] font-black uppercase border border-black">
+                    VERIFIED
+                  </span>
+                </div>
+              </div>
 
                   {/* Sticker 1: Punch Pink Stamp */}
                   <div className="absolute -top-4 -left-4 px-3 py-1 bg-[#FF3366] text-white border-2 border-black shadow-[3px_3px_0px_#000] font-mono text-xs font-black uppercase rotate-[-6deg]">
