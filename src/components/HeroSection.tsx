@@ -61,7 +61,7 @@ export default function HeroSection() {
             <div className="animate-marquee whitespace-nowrap flex items-center gap-8 font-mono font-black text-xs sm:text-sm text-black uppercase tracking-wider">
               <span>⚡ IT DEV INTERN @ PT TRANS RETAIL</span>
               <span>★</span>
-              <span>NEXT.JS 15 &amp; AWS 3-TIER CLOUD</span>
+              <span>NEXT.JS 15 &amp; PRISMA FULL-STACK</span>
               <span>★</span>
               <span>FLUTTER CLEAN ARCHITECTURE</span>
               <span>★</span>
@@ -74,7 +74,7 @@ export default function HeroSection() {
               {/* Duplicate loop */}
               <span>⚡ IT DEV INTERN @ PT TRANS RETAIL</span>
               <span>★</span>
-              <span>NEXT.JS 15 &amp; AWS 3-TIER CLOUD</span>
+              <span>NEXT.JS 15 &amp; PRISMA FULL-STACK</span>
               <span>★</span>
               <span>FLUTTER CLEAN ARCHITECTURE</span>
               <span>★</span>

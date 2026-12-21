@@ -28,8 +28,9 @@ const projectMetaMap: Record<string, ProjectAssetMeta> = {
   },
   barbershop: {
     image: "/barbershop.png",
-    techStack: ["Next.js 15", "React 19", "Prisma ORM", "PostgreSQL", "AWS ALB + EC2 + RDS", "Nginx / PM2"],
-    categoryTag: "NEXT.JS & AWS CLOUD",
+    techStack: ["Next.js 15", "React 19", "TypeScript", "Prisma ORM", "PostgreSQL", "Tailwind CSS"],
+    categoryTag: "BOOKING & POS WEB",
+    liveUrl: "https://barbershop24.vercel.app",
     accentColor: "#00D2FF",
   },
   tangkapin: {

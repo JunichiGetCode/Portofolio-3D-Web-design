@@ -73,9 +73,9 @@ const SECTION_META: Record<
 > = {
   projects: {
     idTitle: "Meja Kerja & Workstation",
-    idSub: "8 Proyek Unggulan, Magang PT Trans Retail & AWS Cloud",
+    idSub: "8 Proyek Unggulan, Magang PT Trans Retail & Live Demo",
     enTitle: "Developer Workstation",
-    enSub: "8 Featured Projects, PT Trans Retail Intern & AWS Cloud",
+    enSub: "8 Featured Projects, PT Trans Retail Intern & Live Demos",
     icon: "💻",
   },
   about: {
@@ -377,14 +377,14 @@ export default function RoomCanvas({
 
       const lines = [
         { text: "import { LeadDeveloper } from '@fatih/profile';", color: "#FF3366" },
-        { text: "import { NextJs, Flutter, Laravel, OracleDB, AWS } from '@tech/core';", color: "#00D2FF" },
+        { text: "import { NextJs, Flutter, Laravel, OracleDB, Prisma } from '@tech/core';", color: "#00D2FF" },
         { text: "", color: "" },
         { text: "export const developer: LeadDeveloper = {", color: "#FFE600" },
         { text: "  name: 'Muhammad Fatih Rahman',", color: "#FFFFFF" },
         { text: "  internship: 'IT Developer Intern @ PT Trans Retail (Jul-Dec 2026)',", color: "#00F08B" },
         { text: "  education: 'Telkom University Jakarta (GPA 3.76/4.00)',", color: "#00F08B" },
-        { text: "  shipped: ['MiniApps & E-Slip', 'Barbershop AWS 3-Tier', 'TangkapIN', 'HaramainQu'],", color: "#00D2FF" },
-        { text: "  architecture: 'Clean Architecture, Multi-Division RBAC, AWS ALB/EC2/RDS',", color: "#FFE600" },
+        { text: "  shipped: ['MiniApps & E-Slip', 'Gentlemen Barbershop', 'TangkapIN', 'HaramainQu'],", color: "#00D2FF" },
+        { text: "  architecture: 'Clean Architecture, Multi-Division RBAC, Full-Stack APIs',", color: "#FFE600" },
         { text: "  mindset: 'Anti-AI-Slop // Production-Tested Engineering',", color: "#FF3366" },
         { text: "};", color: "#FFE600" },
         { text: "", color: "" },
@@ -1030,11 +1030,11 @@ export default function RoomCanvas({
     galleryFrames.push(frameBakso);
 
     // --- 2. RIGHT WALL PROJECT GALLERY (Symmetrical 5-Bay Museum Row, 0.26m gap between frames!) ---
-    // Bay 1: Gentlemen Barbershop (Next.js 15 & AWS 3-Tier Multi-AZ)
+    // Bay 1: Gentlemen Barbershop (Next.js 15 & Prisma — barbershop24.vercel.app)
     const frameBarbershop = createWallGalleryFrame(
       "/barbershop.png",
-      "Gentlemen Barbershop AWS",
-      "Next.js 15 • Prisma • AWS ALB + EC2 + RDS",
+      "Gentlemen Barbershop",
+      "barbershop24.vercel.app • Next.js 15 & Prisma",
       1.35,
       0.88,
       "#FFE600"

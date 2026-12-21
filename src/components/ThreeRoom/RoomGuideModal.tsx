@@ -58,8 +58,8 @@ export default function RoomGuideModal({
       badge: isId ? "INTERAKTIF" : "INTERACTIVE",
       badgeBg: "bg-[#FFE600]",
       desc: isId
-        ? "Klik monitor ganda atau meja kerja untuk zoom in dan membuka Portofolio Proyek (8 proyek nyata termasuk magang PT Trans Retail & AWS 3-Tier Cloud)."
-        : "Click the dual monitors or workstation desk to inspect Featured Projects (8 real production systems including PT Trans Retail Internship & AWS 3-Tier Cloud).",
+        ? "Klik monitor ganda atau meja kerja untuk zoom in dan membuka Portofolio Proyek (8 proyek nyata termasuk magang PT Trans Retail & live demo)."
+        : "Click the dual monitors or workstation desk to inspect Featured Projects (8 real production systems including PT Trans Retail Internship & live demos).",
       action: isId ? "Membuka: Portofolio Proyek" : "Opens: Featured Projects",
     },
     {
