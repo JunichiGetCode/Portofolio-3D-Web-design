@@ -16,6 +16,7 @@ import ProjectsSection from "@/components/ProjectsSection";
 import SkillsSection from "@/components/SkillsSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import ScrollPinRail from "@/components/ScrollPinRail";
 
 // Helper to detect mobile devices (User-Agent + screen width + coarse touch)
 function checkIsMobile(): boolean {
@@ -168,10 +169,11 @@ export default function RoomPortfolio() {
           />
         </div>
       ) : (
-        /* CLASSIC SCROLLABLE MODE (Mobile Default & Desktop Opt-in) */
-        <div className="relative min-h-screen bg-surface-950 text-white">
+        /* CLASSIC SCROLLABLE MODE (Mobile Default & Desktop Opt-in — with Scroll Pinning) */
+        <div className="relative min-h-screen bg-surface-950 text-white overflow-x-clip">
           <Navbar />
-          <main>
+          <ScrollPinRail />
+          <main className="relative">
             <HeroSection />
             <AboutSection />
             <ProjectsSection />

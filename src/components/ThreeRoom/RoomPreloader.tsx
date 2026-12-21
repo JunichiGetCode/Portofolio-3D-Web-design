@@ -388,14 +388,14 @@ export default function RoomPreloader({
         {/* Right: Segmented Language Switcher & Classic Mode Direct Link */}
         <div className="flex items-center gap-3">
           {onOpenClassic && (
-            <button
-              onClick={onOpenClassic}
-              className="neo-btn hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-[#00D2FF] text-black text-xs border-2 border-black shadow-[2px_2px_0px_#000]"
-              title={isId ? "Lihat versi website klasik tanpa 3D" : "View classic 2D website"}
-            >
-              <span>📄</span>
-              <span>{isId ? "MODE WEB 2D" : "CLASSIC 2D"}</span>
-            </button>
+              <button
+                onClick={onOpenClassic}
+                className="neo-btn hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-[#00D2FF] text-black text-xs border-2 border-black shadow-[2px_2px_0px_#000]"
+                title={isId ? "Lihat versi website 2D dengan Scroll Pinning" : "View 2D Scroll-Pinned portfolio"}
+              >
+                <span>📜</span>
+                <span>{isId ? "MODE SCROLL 2D" : "2D SCROLL PIN"}</span>
+              </button>
           )}
 
           {/* Segmented [ 🇮🇩 ID | 🇬🇧 EN ] Language Switcher */}

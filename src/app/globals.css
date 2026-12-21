@@ -294,6 +294,25 @@ html {
   scroll-padding-top: 5rem;
 }
 
+/* ===== SCROLL PINNING UTILITIES ===== */
+.scroll-pin-gpu {
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.scroll-pin-stack-card {
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.2s cubic-bezier(0.2, 0, 0, 1), border-color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .scroll-pin-gpu {
+    will-change: auto;
+  }
+}
+
 /* ===== SELECTION ===== */
 ::selection {
   background: #FFE600;

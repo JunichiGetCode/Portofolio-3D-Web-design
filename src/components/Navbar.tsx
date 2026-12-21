@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -21,27 +21,50 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const progressBarRef = useRef<HTMLDivElement>(null);
   const { language, toggleLanguage, data } = useLanguage();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
+    let rafId = 0;
 
+    const handleScroll = () => {
+      rafId = 0;
+      const scrollY = window.scrollY;
+      setScrolled(scrollY > 30);
+
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${progress})`;
+      }
+
+      const triggerY = Math.min(200, window.innerHeight * 0.28);
       const sectionIds = ["home", "about", "projects", "skills", "contact"];
-      for (const section of [...sectionIds].reverse()) {
+      let current = "home";
+      for (const section of sectionIds) {
         const el = document.getElementById(section);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= 140) {
-            setActiveSection(section);
-            break;
+          if (rect.top <= triggerY) {
+            current = section;
           }
         }
       }
+      setActiveSection(current);
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(handleScroll);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   return (
@@ -217,6 +240,14 @@ export default function Navbar() {
             {data.hero.contactMe}
           </a>
         </div>
+      </div>
+      {/* Pinned Top Scroll Progress Bar */}
+      <div className="absolute bottom-0 left-0 right-0 h-1 bg-black/80 pointer-events-none overflow-hidden">
+        <div
+          ref={progressBarRef}
+          className="h-full w-full origin-left bg-[#FFE600] scroll-pin-gpu"
+          style={{ transform: "scaleX(0)" }}
+        />
       </div>
     </nav>
   );

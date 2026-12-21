@@ -175,10 +175,10 @@ export default function RoomModalView({
       {/* MODAL CONTENT CONTAINER */}
       <div className="flex-1 overflow-y-auto px-2 sm:px-6 py-6 pb-24 neo-grid-dark-bg">
         <div className="max-w-7xl mx-auto">
-          {section === "projects" && <ProjectsSection />}
-          {section === "about" && <AboutSection />}
-          {section === "skills" && <SkillsSection />}
-          {section === "contact" && <ContactSection />}
+          {section === "projects" && <ProjectsSection inModal />}
+          {section === "about" && <AboutSection inModal />}
+          {section === "skills" && <SkillsSection inModal />}
+          {section === "contact" && <ContactSection inModal />}
         </div>
       </div>
     </div>

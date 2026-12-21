@@ -21,7 +21,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative py-12 border-t-3 border-black bg-[#0D0D12] text-white">
+    <footer className="relative z-30 py-12 border-t-3 border-black bg-[#0D0D12] text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Logo & Tagline */}

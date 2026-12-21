@@ -4,7 +4,11 @@ import { useState, type FormEvent } from "react";
 import AnimateOnScroll from "./AnimateOnScroll";
 import { useLanguage } from "@/context/LanguageContext";
 
-export default function ContactSection() {
+interface ContactSectionProps {
+  inModal?: boolean;
+}
+
+export default function ContactSection({ inModal = false }: ContactSectionProps) {
   const { data } = useLanguage();
   const [formData, setFormData] = useState({
     name: "",
@@ -51,7 +55,12 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="relative py-20 md:py-28 bg-[#0D0D12] border-b-3 border-black neo-grid-dark-bg">
+    <section
+      id="contact"
+      className={`relative z-30 py-20 md:py-28 bg-[#0D0D12] border-b-3 border-black neo-grid-dark-bg ${
+        !inModal ? "border-t-4 shadow-[0_-10px_0px_#000]" : ""
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <AnimateOnScroll className="text-center mb-16">
@@ -70,8 +79,9 @@ export default function ContactSection() {
         </AnimateOnScroll>
 
         <div className="grid lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Direct Channels & Socials (5 cols) */}
-          <AnimateOnScroll animation="animate-slide-in-left" className="lg:col-span-5 space-y-4">
+          {/* Left Column: Direct Channels & Socials (5 cols, pinned on desktop) */}
+          <div className={`lg:col-span-5 ${!inModal ? "lg:sticky lg:top-24 self-start" : ""}`}>
+            <AnimateOnScroll animation="animate-slide-in-left" className="space-y-4">
             {/* Quick Email Copy Card */}
             <div className="p-6 bg-[#171720] border-3 border-black shadow-[6px_6px_0px_#000]">
               <div className="flex items-center justify-between mb-3 border-b-2 border-black pb-2">
@@ -175,7 +185,8 @@ export default function ContactSection() {
                 <span>USERNAME DISCORD &quot;itsmejunichi&quot; BERHASIL DISALIN!</span>
               </div>
             )}
-          </AnimateOnScroll>
+            </AnimateOnScroll>
+          </div>
 
           {/* Right Column: Message Dispatcher Terminal (7 cols) */}
           <AnimateOnScroll animation="animate-slide-in-right" className="lg:col-span-7">

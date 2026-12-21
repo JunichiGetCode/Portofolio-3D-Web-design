@@ -126,19 +126,19 @@ export default function RoomHUD({
             <span className="hidden lg:inline font-mono font-black">RESET POV</span>
           </button>
 
-          {/* Switch to Classic Scroll Mode */}
+          {/* Switch to Classic Scroll-Pinned Mode */}
           <button
             onClick={onToggleClassicMode}
             title={
               language === "id"
-                ? "Beralih ke tampilan standar gulir"
-                : "Switch to standard scroll view"
+                ? "Beralih ke tampilan web 2D dengan Scroll Pinning"
+                : "Switch to 2D Scroll-Pinned view"
             }
             className="neo-btn px-3 py-2 text-xs bg-[#00D2FF] text-black border-2 border-black shadow-[3px_3px_0px_#000]"
           >
             <span>📜</span>
             <span className="hidden lg:inline font-mono font-black">
-              {language === "id" ? "KLASIK" : "CLASSIC"}
+              {language === "id" ? "SCROLL 2D" : "2D SCROLL"}
             </span>
           </button>
 
