@@ -73,9 +73,9 @@ const SECTION_META: Record<
 > = {
   projects: {
     idTitle: "Meja Kerja & Workstation",
-    idSub: "7 Proyek Unggulan, Demo & Studi Kasus",
+    idSub: "8 Proyek Unggulan, Magang PT Trans Retail & AWS Cloud",
     enTitle: "Developer Workstation",
-    enSub: "7 Featured Projects & Case Studies",
+    enSub: "8 Featured Projects, PT Trans Retail Intern & AWS Cloud",
     icon: "💻",
   },
   about: {
@@ -377,20 +377,20 @@ export default function RoomCanvas({
 
       const lines = [
         { text: "import { LeadDeveloper } from '@fatih/profile';", color: "#FF3366" },
-        { text: "import { Flutter, NextJs, Laravel, PostgreSQL } from '@tech/core';", color: "#00D2FF" },
+        { text: "import { NextJs, Flutter, Laravel, OracleDB, AWS } from '@tech/core';", color: "#00D2FF" },
         { text: "", color: "" },
         { text: "export const developer: LeadDeveloper = {", color: "#FFE600" },
         { text: "  name: 'Muhammad Fatih Rahman',", color: "#FFFFFF" },
-        { text: "  institution: 'Telkom University Jakarta',", color: "#00F08B" },
-        { text: "  experience: '2+ Years Production Delivery',", color: "#00F08B" },
-        { text: "  featuredProjects: ['HaramainQu', 'TangkapIN', 'Juragan Bakso', 'AI Interview'],", color: "#00D2FF" },
-        { text: "  architecture: 'Clean Architecture, High-Throughput APIs, Idempotent Payments',", color: "#FFE600" },
-        { text: "  mindset: 'Anti-AI-Slop // Pure Engineered Impact & Clean Code',", color: "#FF3366" },
+        { text: "  internship: 'IT Developer Intern @ PT Trans Retail (Jul-Dec 2026)',", color: "#00F08B" },
+        { text: "  education: 'Telkom University Jakarta (GPA 3.76/4.00)',", color: "#00F08B" },
+        { text: "  shipped: ['MiniApps & E-Slip', 'Barbershop AWS 3-Tier', 'TangkapIN', 'HaramainQu'],", color: "#00D2FF" },
+        { text: "  architecture: 'Clean Architecture, Multi-Division RBAC, AWS ALB/EC2/RDS',", color: "#FFE600" },
+        { text: "  mindset: 'Anti-AI-Slop // Production-Tested Engineering',", color: "#FF3366" },
         { text: "};", color: "#FFE600" },
         { text: "", color: "" },
         { text: "export default async function architectSolutions() {", color: "#00D2FF" },
-        { text: "  await developer.shipImpactfulApplications();", color: "#00F08B" },
-        { text: "  console.log('⚡ READY TO SHIP PRODUCTION SYSTEMS.');", color: "#FFE600" },
+        { text: "  await developer.shipEnterpriseSystems();", color: "#00F08B" },
+        { text: "  console.log('⚡ 8+ PRODUCTION SYSTEMS READY.');", color: "#FFE600" },
         { text: "}", color: "#00D2FF" },
       ];
 
@@ -1002,25 +1002,25 @@ export default function RoomCanvas({
       return frameGroup;
     };
 
-    // --- 1. BACK WALL PROJECT SHOWCASE (Flagship Web Apps cleanly centered above Desk) ---
-    // Haramain Tour Web (X: -3.95..-2.15)
-    const frameHaramainTour = createWallGalleryFrame(
-      "/haramain_tour.png",
-      "Haramain Tour Web",
-      "Pilgrimage Travel CMS • Next.js",
+    // --- 1. BACK WALL PROJECT SHOWCASE (Flagship Enterprise & Web Apps cleanly above Desk) ---
+    // MiniApps & E-Slip — PT Trans Retail Internship Showcase (X: -3.95..-2.15)
+    const frameMiniApps = createWallGalleryFrame(
+      "/miniapps_transretail.png",
+      "MiniApps & E-Slip — Trans Retail",
+      "5 Invoice Modules • Multi-Division RBAC • Oracle & PG",
       1.65,
       1.02,
       "#00D2FF"
     );
-    frameHaramainTour.position.set(-3.00, 3.65, -4.93);
-    scene.add(frameHaramainTour);
-    galleryFrames.push(frameHaramainTour);
+    frameMiniApps.position.set(-3.00, 3.65, -4.93);
+    scene.add(frameMiniApps);
+    galleryFrames.push(frameMiniApps);
 
-    // Juragan Bakso — SaaS POS (X: -1.95..+0.05 — 0.20m clear gap from Haramain Tour)
+    // Juragan Bakso — SaaS POS (X: -1.95..+0.05 — 0.20m clear gap from MiniApps)
     const frameBakso = createWallGalleryFrame(
       "/bakso_preview.png",
       "Juragan Bakso — SaaS POS",
-      "si-bakso.vercel.app • Next.js & Midtrans",
+      "si-bakso.vercel.app • Next.js & WhatsApp API",
       1.85,
       1.02,
       "#FFE600"
@@ -1030,33 +1030,33 @@ export default function RoomCanvas({
     galleryFrames.push(frameBakso);
 
     // --- 2. RIGHT WALL PROJECT GALLERY (Symmetrical 5-Bay Museum Row, 0.26m gap between frames!) ---
-    // Bay 1: TangkapIN AI
+    // Bay 1: Gentlemen Barbershop (Next.js 15 & AWS 3-Tier Multi-AZ)
+    const frameBarbershop = createWallGalleryFrame(
+      "/barbershop.png",
+      "Gentlemen Barbershop AWS",
+      "Next.js 15 • Prisma • AWS ALB + EC2 + RDS",
+      1.35,
+      0.88,
+      "#FFE600"
+    );
+    frameBarbershop.position.set(4.93, 3.25, -3.50);
+    frameBarbershop.rotation.y = -Math.PI / 2;
+    scene.add(frameBarbershop);
+    galleryFrames.push(frameBarbershop);
+
+    // Bay 2: TangkapIN
     const frameTangkapin = createWallGalleryFrame(
       "/tangkapin.png",
-      "TangkapIN AI",
-      "VILT Stack • Marine Analytics & Market",
+      "TangkapIN Platform",
+      "VILT Stack • PostgreSQL & Midtrans",
       1.35,
       0.88,
       "#00F08B"
     );
-    frameTangkapin.position.set(4.93, 3.25, -3.50);
+    frameTangkapin.position.set(4.93, 3.25, -1.75);
     frameTangkapin.rotation.y = -Math.PI / 2;
     scene.add(frameTangkapin);
     galleryFrames.push(frameTangkapin);
-
-    // Bay 2: AI Mock Interview
-    const frameAiInterview = createWallGalleryFrame(
-      "/ai_interview.png",
-      "AI Mock Interview",
-      "WebSocket Audio • React & Rails",
-      1.35,
-      0.88,
-      "#FF3366"
-    );
-    frameAiInterview.position.set(4.93, 3.25, -1.75);
-    frameAiInterview.rotation.y = -Math.PI / 2;
-    scene.add(frameAiInterview);
-    galleryFrames.push(frameAiInterview);
 
     // Bay 3: TelEvent Platform (Exact Center of Right Wall)
     const frameTelevent = createWallGalleryFrame(
@@ -1076,7 +1076,7 @@ export default function RoomCanvas({
     const frameHaramainQu = createWallGalleryFrame(
       "/haramainqu.jpeg",
       "HaramainQu Mobile",
-      "Umrah & Hajj Assistant • Flutter",
+      "9-Module Clean Arch • Flutter",
       1.35,
       0.88,
       "#00F08B"
@@ -1086,25 +1086,38 @@ export default function RoomCanvas({
     scene.add(frameHaramainQu);
     galleryFrames.push(frameHaramainQu);
 
-    // Bay 5: Barbershop Booking
-    const frameBarbershop = createWallGalleryFrame(
-      "/barbershop.png",
-      "Barbershop Booking",
-      "Real-time Queue & POS • Laravel",
+    // Bay 5: Haramain Tour Web
+    const frameHaramainTour = createWallGalleryFrame(
+      "/haramain_tour.png",
+      "Haramain Tour Web",
+      "Travel SaaS • Laravel & Midtrans",
       1.35,
       0.88,
-      "#FFE600"
+      "#00D2FF"
     );
-    frameBarbershop.position.set(4.93, 3.25, 3.50);
-    frameBarbershop.rotation.y = -Math.PI / 2;
-    scene.add(frameBarbershop);
-    galleryFrames.push(frameBarbershop);
+    frameHaramainTour.position.set(4.93, 3.25, 3.50);
+    frameHaramainTour.rotation.y = -Math.PI / 2;
+    scene.add(frameHaramainTour);
+    galleryFrames.push(frameHaramainTour);
 
-    // --- 3. LEFT WALL PORTRAIT (Centered cleanly between Window and Door above Console Table) ---
+    // --- 3. LEFT WALL (AI Mock Interview above corner plant + Profile Portrait above console) ---
+    const frameAiInterview = createWallGalleryFrame(
+      "/ai_interview.png",
+      "AI Mock Interview",
+      "WebSocket Audio • React & Rails",
+      1.35,
+      0.88,
+      "#FF3366"
+    );
+    frameAiInterview.position.set(-4.93, 3.25, -4.05);
+    frameAiInterview.rotation.y = Math.PI / 2;
+    scene.add(frameAiInterview);
+    galleryFrames.push(frameAiInterview);
+
     const frameProfile = createWallGalleryFrame(
       "/profile.jpeg",
       "Muhammad Fatih Rahman",
-      "Full-Stack & Mobile Developer",
+      "IT Dev Intern @ Trans Retail • Full-Stack",
       1.05,
       1.32,
       "#FFE600"

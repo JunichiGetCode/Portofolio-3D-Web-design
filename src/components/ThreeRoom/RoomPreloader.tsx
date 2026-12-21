@@ -477,7 +477,7 @@ export default function RoomPreloader({
             <div className="p-3 bg-[#0D0D12] border-2 border-black shadow-[3px_3px_0px_#000]">
               <div className="flex items-center gap-1.5 text-xs font-mono font-black text-[#00F08B] mb-1">
                 <span>💻</span>
-                <span>{isId ? "7+ PROYEK NYATA" : "7+ LIVE SHOWCASE"}</span>
+                <span>{isId ? "8+ PROYEK NYATA" : "8+ LIVE SHOWCASE"}</span>
               </div>
               <p className="text-[11px] text-zinc-300 font-sans leading-snug">
                 {isId ? "Klik objek 3D untuk studi kasus." : "Click 3D props for live case study."}

@@ -59,30 +59,30 @@ export default function HeroSection() {
           {/* Neo-Brutalist High-Voltage Marquee Tape */}
           <div className="w-full bg-[#FFE600] border-y-3 border-black py-2.5 overflow-hidden mb-8 shadow-[0px_4px_0px_0px_#000]">
             <div className="animate-marquee whitespace-nowrap flex items-center gap-8 font-mono font-black text-xs sm:text-sm text-black uppercase tracking-wider">
-              <span>⚡ FULL-STACK ARCHITECTURE</span>
+              <span>⚡ IT DEV INTERN @ PT TRANS RETAIL</span>
               <span>★</span>
-              <span>FLUTTER & MOBILE DEV</span>
+              <span>NEXT.JS 15 &amp; AWS 3-TIER CLOUD</span>
               <span>★</span>
-              <span>LARAVEL & NEXT.JS 16</span>
+              <span>FLUTTER CLEAN ARCHITECTURE</span>
+              <span>★</span>
+              <span>ORACLE DB • POSTGRESQL • LARAVEL</span>
               <span>★</span>
               <span>INTERACTIVE THREE.JS 3D</span>
               <span>★</span>
               <span>SCROLL-PINNED EXPERIENCE</span>
-              <span>★</span>
-              <span>AVAILABLE FOR FREELANCE & FULLTIME</span>
               <span>★</span>
               {/* Duplicate loop */}
-              <span>⚡ FULL-STACK ARCHITECTURE</span>
+              <span>⚡ IT DEV INTERN @ PT TRANS RETAIL</span>
               <span>★</span>
-              <span>FLUTTER & MOBILE DEV</span>
+              <span>NEXT.JS 15 &amp; AWS 3-TIER CLOUD</span>
               <span>★</span>
-              <span>LARAVEL & NEXT.JS 16</span>
+              <span>FLUTTER CLEAN ARCHITECTURE</span>
+              <span>★</span>
+              <span>ORACLE DB • POSTGRESQL • LARAVEL</span>
               <span>★</span>
               <span>INTERACTIVE THREE.JS 3D</span>
               <span>★</span>
               <span>SCROLL-PINNED EXPERIENCE</span>
-              <span>★</span>
-              <span>AVAILABLE FOR FREELANCE & FULLTIME</span>
               <span>★</span>
             </div>
           </div>

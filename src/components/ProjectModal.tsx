@@ -167,7 +167,17 @@ export default function ProjectModal({ project, imageSrc, onClose }: ProjectModa
           )}
 
           {/* Action Row */}
-          <div className="mt-8 pt-4 border-t-2 border-black flex items-center justify-end gap-3">
+          <div className="mt-8 pt-4 border-t-2 border-black flex flex-wrap items-center justify-end gap-3">
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="neo-btn px-4 py-2.5 bg-[#0D0D12] text-white text-xs hover:bg-black hover:text-[#00D2FF]"
+              >
+                <span>GITHUB REPO ↗</span>
+              </a>
+            )}
             {project.liveUrl && (
               <a
                 href={project.liveUrl}

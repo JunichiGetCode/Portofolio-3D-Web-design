@@ -58,8 +58,8 @@ export default function RoomGuideModal({
       badge: isId ? "INTERAKTIF" : "INTERACTIVE",
       badgeBg: "bg-[#FFE600]",
       desc: isId
-        ? "Klik monitor ganda atau meja kerja untuk zoom in dan membuka Portofolio Proyek (7 proyek nyata dengan studi kasus arsitektur & live demo)."
-        : "Click the dual monitors or workstation desk to inspect Featured Projects (7 real production applications with case studies & architecture).",
+        ? "Klik monitor ganda atau meja kerja untuk zoom in dan membuka Portofolio Proyek (8 proyek nyata termasuk magang PT Trans Retail & AWS 3-Tier Cloud)."
+        : "Click the dual monitors or workstation desk to inspect Featured Projects (8 real production systems including PT Trans Retail Internship & AWS 3-Tier Cloud).",
       action: isId ? "Membuka: Portofolio Proyek" : "Opens: Featured Projects",
     },
     {
@@ -68,8 +68,8 @@ export default function RoomGuideModal({
       badge: isId ? "INTERAKTIF" : "INTERACTIVE",
       badgeBg: "bg-[#FFE600]",
       desc: isId
-        ? "Klik kasur untuk membuka bagian Tentang Saya — berisi biografi lengkap Muhammad Fatih Rahman, 2+ tahun pengalaman, perjalanan & pendidikan."
-        : "Click the bed to open About Me — covering biography, 2+ years of experience, education timeline, and development principles.",
+        ? "Klik kasur untuk membuka bagian Tentang Saya — berisi biografi Muhammad Fatih Rahman, pengalaman magang 6 bulan di PT Trans Retail, dan pendidikan Telkom University (IPK 3.76)."
+        : "Click the bed to open About Me — covering biography, 6-month IT Developer Internship at PT Trans Retail, and education at Telkom University (GPA 3.76).",
       action: isId ? "Membuka: Tentang Saya" : "Opens: About Me & Bio",
     },
     {

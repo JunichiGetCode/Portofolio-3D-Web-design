@@ -20,15 +20,21 @@ interface ProjectsSectionProps {
 }
 
 const projectMetaMap: Record<string, ProjectAssetMeta> = {
-  haramainqu: {
-    image: "/haramainqu.jpeg",
-    techStack: ["Flutter", "Dart", "Clean Architecture", "Dio REST API"],
-    categoryTag: "MOBILE (FLUTTER)",
+  "miniapps-transretail": {
+    image: "/miniapps_transretail.png",
+    techStack: ["PHP", "Oracle DB", "PostgreSQL", "Node.js / Express", "React", "mPDF 8.2", "SheetJS"],
+    categoryTag: "ENTERPRISE INTERNSHIP",
+    accentColor: "#FFE600",
+  },
+  barbershop: {
+    image: "/barbershop.png",
+    techStack: ["Next.js 15", "React 19", "Prisma ORM", "PostgreSQL", "AWS ALB + EC2 + RDS", "Nginx / PM2"],
+    categoryTag: "NEXT.JS & AWS CLOUD",
     accentColor: "#00D2FF",
   },
   tangkapin: {
     image: "/tangkapin.png",
-    techStack: ["Vue.js 3", "Inertia.js", "Laravel", "PostgreSQL", "Midtrans"],
+    techStack: ["Vue.js 3", "Inertia.js", "Laravel", "PostgreSQL", "Midtrans", "Chart.js"],
     categoryTag: "VILT STACK WEB",
     accentColor: "#00F08B",
   },
@@ -39,11 +45,11 @@ const projectMetaMap: Record<string, ProjectAssetMeta> = {
     liveUrl: "https://si-bakso.vercel.app",
     accentColor: "#FFE600",
   },
-  "ai-interview": {
-    image: "/ai_interview.png",
-    techStack: ["React 18", "TypeScript", "Ruby on Rails", "WebSocket", "Redis"],
-    categoryTag: "AI & WEBSOCKET",
-    accentColor: "#FF3366",
+  haramainqu: {
+    image: "/haramainqu.jpeg",
+    techStack: ["Flutter", "Dart", "Clean Architecture", "Dio REST API"],
+    categoryTag: "MOBILE (FLUTTER)",
+    accentColor: "#00D2FF",
   },
   "haramain-tour": {
     image: "/haramain_tour.png",
@@ -58,11 +64,11 @@ const projectMetaMap: Record<string, ProjectAssetMeta> = {
     liveUrl: "https://televent.vercel.app",
     accentColor: "#00D2FF",
   },
-  barbershop: {
-    image: "/barbershop.png",
-    techStack: ["Laravel", "Point of Sale", "Chart.js", "MySQL"],
-    categoryTag: "POS OPERATIONS",
-    accentColor: "#FFE600",
+  "ai-interview": {
+    image: "/ai_interview.png",
+    techStack: ["React 18", "TypeScript", "Ruby on Rails", "WebSocket", "Redis"],
+    categoryTag: "AI & WEBSOCKET",
+    accentColor: "#FF3366",
   },
 };
 
@@ -80,6 +86,9 @@ export default function ProjectsSection({ inModal = false }: ProjectsSectionProp
   const progressBarRef = useRef<HTMLDivElement>(null);
   const maxTranslateRef = useRef(0);
   const activeIndexRef = useRef(0);
+
+  const mobileCount = data.projects.items.filter((i) => i.category === "mobile").length;
+  const webCount = data.projects.items.filter((i) => i.category === "web").length;
 
   const filteredProjects = data.projects.items.filter((item) => {
     if (activeFilter === "all") return true;
@@ -434,7 +443,7 @@ export default function ProjectsSection({ inModal = false }: ProjectsSectionProp
                       : "bg-[#171720] text-zinc-300 hover:text-white"
                   }`}
                 >
-                  {data.projects.filterMobile} (1)
+                  {data.projects.filterMobile} ({mobileCount})
                 </button>
                 <button
                   onClick={() => handleFilterChange("web")}
@@ -444,7 +453,7 @@ export default function ProjectsSection({ inModal = false }: ProjectsSectionProp
                       : "bg-[#171720] text-zinc-300 hover:text-white"
                   }`}
                 >
-                  {data.projects.filterWeb} (6)
+                  {data.projects.filterWeb} ({webCount})
                 </button>
               </div>
             </div>
@@ -596,7 +605,7 @@ export default function ProjectsSection({ inModal = false }: ProjectsSectionProp
                 : "bg-[#171720] text-zinc-300 hover:text-white"
             }`}
           >
-            {data.projects.filterMobile} (1)
+            {data.projects.filterMobile} ({mobileCount})
           </button>
           <button
             onClick={() => handleFilterChange("web")}
@@ -606,7 +615,7 @@ export default function ProjectsSection({ inModal = false }: ProjectsSectionProp
                 : "bg-[#171720] text-zinc-300 hover:text-white"
             }`}
           >
-            {data.projects.filterWeb} (6)
+            {data.projects.filterWeb} ({webCount})
           </button>
         </div>
 

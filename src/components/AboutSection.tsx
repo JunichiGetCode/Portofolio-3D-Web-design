@@ -401,7 +401,7 @@ export default function AboutSection({ inModal = false }: AboutSectionProps) {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
               <div className="text-center p-3 bg-white border-2 border-black shadow-[3px_3px_0px_#000]">
                 <div className="text-3xl sm:text-4xl font-black text-black font-mono mb-1">
-                  <Counter end={7} suffix="+" />
+                  <Counter end={8} suffix="+" />
                 </div>
                 <p className="text-xs font-mono font-bold uppercase text-black">{data.about.stats.projects}</p>
               </div>
