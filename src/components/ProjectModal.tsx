@@ -12,7 +12,8 @@ interface ProjectModalProps {
 }
 
 export default function ProjectModal({ project, imageSrc, onClose }: ProjectModalProps) {
-  const { data } = useLanguage();
+  const { data, language } = useLanguage();
+  const isEn = language === "en";
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -95,7 +96,7 @@ export default function ProjectModal({ project, imageSrc, onClose }: ProjectModa
           {/* Highlights */}
           <div className="mb-6 p-4 bg-[#0D0D12] border-2 border-black shadow-[4px_4px_0px_#000]">
             <h4 className="text-xs font-mono font-black uppercase text-[#FFE600] tracking-wider mb-3">
-              [KEY ARCHITECTURE HIGHLIGHTS]
+              [{isEn ? "KEY ARCHITECTURE HIGHLIGHTS" : "SOROTAN ARSITEKTUR UTAMA"}]
             </h4>
             <div className="space-y-2">
               {project.highlights.map((h, i) => (
@@ -114,20 +115,20 @@ export default function ProjectModal({ project, imageSrc, onClose }: ProjectModa
             <div className="space-y-4">
               <div className="p-4 bg-[#0D0D12] border-2 border-black shadow-[4px_4px_0px_#000]">
                 <h4 className="text-xs font-mono font-black uppercase text-[#FF3366] tracking-wider mb-2">
-                  [CHALLENGE & PROBLEM]
+                  [{data.projects.challengeTitle}]
                 </h4>
                 <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-sans">
                   {project.caseStudy.challenge}
                 </p>
                 <div className="mt-3 pt-2 border-t border-black/40 flex items-center gap-2">
-                  <span className="text-[11px] font-mono text-zinc-400">ROLE:</span>
+                  <span className="text-[11px] font-mono text-zinc-400 uppercase">{data.projects.roleTitle}:</span>
                   <span className="text-xs font-mono font-bold text-[#FFE600]">{project.caseStudy.role}</span>
                 </div>
               </div>
 
               <div className="p-4 bg-[#0D0D12] border-2 border-black shadow-[4px_4px_0px_#000]">
                 <h4 className="text-xs font-mono font-black uppercase text-[#00D2FF] tracking-wider mb-3">
-                  [ARCHITECTURE & ENGINEERING DECISIONS]
+                  [{data.projects.architectureTitle}]
                 </h4>
                 <div className="space-y-2">
                   {project.caseStudy.architecture.map((item, idx) => (
@@ -141,7 +142,7 @@ export default function ProjectModal({ project, imageSrc, onClose }: ProjectModa
 
               <div className="p-4 bg-[#0D0D12] border-2 border-black shadow-[4px_4px_0px_#000]">
                 <h4 className="text-xs font-mono font-black uppercase text-[#00F08B] tracking-wider mb-3">
-                  [MEASURED RESULTS & IMPACT]
+                  [{data.projects.resultsTitle}]
                 </h4>
                 <div className="space-y-2">
                   {project.caseStudy.results.map((res, idx) => (
@@ -185,7 +186,7 @@ export default function ProjectModal({ project, imageSrc, onClose }: ProjectModa
                 rel="noopener noreferrer"
                 className="neo-btn px-4 py-2.5 bg-[#00F08B] text-black text-xs hover:bg-[#34FF9E]"
               >
-                <span>OPEN LIVE DEMO ↗</span>
+                <span>{data.projects.livePreview || (isEn ? "OPEN LIVE DEMO ↗" : "BUKA LIVE DEMO ↗")}</span>
               </a>
             )}
             <button

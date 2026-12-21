@@ -198,7 +198,9 @@ export default function Navbar() {
       >
         <div className="p-4 mx-3 my-2 bg-[#171720] border-3 border-black shadow-[6px_6px_0px_#000] flex flex-col gap-2.5">
           <div className="flex items-center justify-between pb-3 border-b-2 border-black">
-            <span className="text-xs font-mono font-bold uppercase text-zinc-300">Language:</span>
+            <span className="text-xs font-mono font-bold uppercase text-zinc-300">
+              {language === "id" ? "Bahasa:" : "Language:"}
+            </span>
             <div className="flex items-center gap-1.5">
               <button
                 onClick={() => language !== "id" && toggleLanguage()}

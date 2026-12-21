@@ -9,7 +9,8 @@ interface ContactSectionProps {
 }
 
 export default function ContactSection({ inModal = false }: ContactSectionProps) {
-  const { data } = useLanguage();
+  const { data, language } = useLanguage();
+  const isEn = language === "en";
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -86,14 +87,16 @@ export default function ContactSection({ inModal = false }: ContactSectionProps)
             <div className="p-6 bg-[#171720] border-3 border-black shadow-[6px_6px_0px_#000]">
               <div className="flex items-center justify-between mb-3 border-b-2 border-black pb-2">
                 <span className="text-xs font-mono font-black uppercase tracking-wider text-[#FFE600]">
-                  DIRECT INBOX
+                  {isEn ? "DIRECT INBOX" : "EMAIL LANGSUNG"}
                 </span>
                 <span className="text-xs text-[#00D2FF] font-mono font-bold">
                   fatihfatihrahman@gmail.com
                 </span>
               </div>
               <p className="text-xs text-zinc-300 mb-5 leading-relaxed font-medium">
-                Ada tawaran kerja sama, peluang karir, atau diskusi teknis? Salin email untuk mengirim pesan langsung.
+                {isEn
+                  ? "Have a collaboration proposal, career opportunity, or technical discussion? Copy my email to send a message directly."
+                  : "Ada tawaran kerja sama, peluang karir, atau diskusi teknis? Salin email untuk mengirim pesan langsung."}
               </p>
               <button
                 onClick={handleCopyEmail}
@@ -115,7 +118,11 @@ export default function ContactSection({ inModal = false }: ContactSectionProps)
 
             {/* Direct WhatsApp Card */}
             <a
-              href="https://wa.me/6281275516335?text=Halo%20Fatih,%20saya%20melihat%20portofolio%20Anda%20dan%20tertarik%20untuk%20berdiskusi."
+              href={
+                isEn
+                  ? "https://wa.me/6281275516335?text=Hi%20Fatih,%20I%20viewed%20your%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity."
+                  : "https://wa.me/6281275516335?text=Halo%20Fatih,%20saya%20melihat%20portofolio%20Anda%20dan%20tertarik%20untuk%20berdiskusi."
+              }
               target="_blank"
               rel="noopener noreferrer"
               className="block p-6 bg-[#171720] border-3 border-black shadow-[6px_6px_0px_#000] hover:shadow-[9px_9px_0px_#000] hover:-translate-x-1 hover:-translate-y-1 transition-all group"
@@ -124,7 +131,7 @@ export default function ContactSection({ inModal = false }: ContactSectionProps)
                 <div className="flex items-center gap-2">
                   <span className="w-3 h-3 bg-[#00F08B] border border-black animate-pulse" />
                   <span className="text-xs font-mono font-black uppercase text-white">
-                    WHATSAPP INSTANT
+                    {isEn ? "WHATSAPP INSTANT" : "WHATSAPP LANGSUNG"}
                   </span>
                 </div>
                 <span className="text-xs font-mono font-bold text-[#00F08B] group-hover:underline">
@@ -132,7 +139,9 @@ export default function ContactSection({ inModal = false }: ContactSectionProps)
                 </span>
               </div>
               <p className="text-xs text-zinc-400 font-sans">
-                Respon cepat untuk konsultasi freelance, diskusi proyek, atau rekrutmen.
+                {isEn
+                  ? "Fast response for freelance inquiries, project discussions, or hiring opportunities."
+                  : "Respon cepat untuk konsultasi freelance, diskusi proyek, atau rekrutmen."}
               </p>
             </a>
 
@@ -173,16 +182,24 @@ export default function ContactSection({ inModal = false }: ContactSectionProps)
                     ? "bg-[#5865F2] text-white font-black"
                     : "bg-[#0D0D12] text-white hover:bg-black hover:text-[#5865F2]"
                 }`}
-                title="Discord: itsmejunichi (Klik untuk salin username)"
+                title={
+                  isEn
+                    ? "Discord: itsmejunichi (Click to copy username)"
+                    : "Discord: itsmejunichi (Klik untuk salin username)"
+                }
               >
-                {copiedDiscord ? "COPIED! ✓" : "DISCORD 📋"}
+                {copiedDiscord ? (isEn ? "COPIED! ✓" : "TERSALIN! ✓") : "DISCORD 📋"}
               </button>
             </div>
 
             {copiedDiscord && (
               <div className="p-2.5 bg-[#5865F2] text-white font-mono text-xs font-black border-2 border-black shadow-[3px_3px_0px_#000] text-center animate-fade-in flex items-center justify-center gap-2">
                 <span>✓</span>
-                <span>USERNAME DISCORD &quot;itsmejunichi&quot; BERHASIL DISALIN!</span>
+                <span>
+                  {isEn
+                    ? 'DISCORD USERNAME "itsmejunichi" COPIED!'
+                    : 'USERNAME DISCORD "itsmejunichi" BERHASIL DISALIN!'}
+                </span>
               </div>
             )}
             </AnimateOnScroll>
@@ -209,7 +226,7 @@ export default function ContactSection({ inModal = false }: ContactSectionProps)
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="e.g. Alex Henderson"
+                      placeholder={isEn ? "e.g. Alex Henderson" : "cth. Budi Santoso"}
                       className="w-full p-3 bg-[#0D0D12] border-2 border-black text-white font-mono text-xs focus:outline-none focus:border-[#FFE600] focus:shadow-[3px_3px_0px_#FFE600] transition-all"
                     />
                   </div>
@@ -222,7 +239,7 @@ export default function ContactSection({ inModal = false }: ContactSectionProps)
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="alex@company.com"
+                      placeholder={isEn ? "alex@company.com" : "budi@perusahaan.com"}
                       className="w-full p-3 bg-[#0D0D12] border-2 border-black text-white font-mono text-xs focus:outline-none focus:border-[#FFE600] focus:shadow-[3px_3px_0px_#FFE600] transition-all"
                     />
                   </div>
@@ -237,7 +254,11 @@ export default function ContactSection({ inModal = false }: ContactSectionProps)
                     required
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    placeholder="e.g. Tawaran Kolaborasi Web / Full-Stack Project"
+                    placeholder={
+                      isEn
+                        ? "e.g. Web / Full-Stack Project Collaboration"
+                        : "cth. Tawaran Kolaborasi Web / Full-Stack Project"
+                    }
                     className="w-full p-3 bg-[#0D0D12] border-2 border-black text-white font-mono text-xs focus:outline-none focus:border-[#FFE600] focus:shadow-[3px_3px_0px_#FFE600] transition-all"
                   />
                 </div>
@@ -251,7 +272,11 @@ export default function ContactSection({ inModal = false }: ContactSectionProps)
                     required
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Tuliskan pesan atau detail kebutuhan project Anda di sini..."
+                    placeholder={
+                      isEn
+                        ? "Write your message or project details here..."
+                        : "Tuliskan pesan atau detail kebutuhan proyek Anda di sini..."
+                    }
                     className="w-full p-3 bg-[#0D0D12] border-2 border-black text-white font-mono text-xs focus:outline-none focus:border-[#FFE600] focus:shadow-[3px_3px_0px_#FFE600] transition-all resize-none"
                   />
                 </div>

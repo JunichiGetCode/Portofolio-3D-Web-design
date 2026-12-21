@@ -100,7 +100,7 @@ export default function SkillsSection({ inModal = false }: SkillsSectionProps) {
                   : "bg-[#171720] text-zinc-300 hover:text-white"
               }`}
             >
-              ALL DISCIPLINES
+              {language === "id" ? "SEMUA BIDANG" : "ALL DISCIPLINES"}
             </button>
             {categories.map((cat) => (
               <button
@@ -159,8 +159,8 @@ export default function SkillsSection({ inModal = false }: SkillsSectionProps) {
                     </div>
                   </div>
                   <div className="mt-6 pt-4 border-t-2 border-black flex items-center justify-between text-xs font-mono text-zinc-400 font-bold">
-                    <span>PRODUCTION READY</span>
-                    <span className="text-[#00F08B]">STACK CERTIFIED ★</span>
+                    <span>{language === "id" ? "SIAP PRODUKSI" : "PRODUCTION READY"}</span>
+                    <span className="text-[#00F08B]">{language === "id" ? "TERUJI DI PROYEK ★" : "STACK CERTIFIED ★"}</span>
                   </div>
                 </div>
               </AnimateOnScroll>
@@ -210,7 +210,7 @@ export default function SkillsSection({ inModal = false }: SkillsSectionProps) {
                       : "bg-[#171720] text-zinc-300 hover:text-white"
                   }`}
                 >
-                  ALL ({categories.length})
+                  {language === "id" ? "SEMUA" : "ALL"} ({categories.length})
                 </button>
                 {categories.map((cat) => (
                   <button
@@ -335,8 +335,8 @@ export default function SkillsSection({ inModal = false }: SkillsSectionProps) {
 
                     {/* Bottom Category Tape */}
                     <div className="mt-5 pt-3.5 border-t-2 border-black flex items-center justify-between text-xs font-mono text-zinc-400 font-bold">
-                      <span>PRODUCTION READY</span>
-                      <span className="text-[#00F08B]">STACK CERTIFIED ★</span>
+                      <span>{language === "id" ? "SIAP PRODUKSI" : "PRODUCTION READY"}</span>
+                      <span className="text-[#00F08B]">{language === "id" ? "TERUJI DI PROYEK ★" : "STACK CERTIFIED ★"}</span>
                     </div>
                   </div>
                 </div>

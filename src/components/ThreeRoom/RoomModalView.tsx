@@ -103,47 +103,47 @@ export default function RoomModalView({
         <div className="flex items-center gap-1.5">
           <button
             onClick={() => onSwitchSection("about")}
-            title="Tentang Saya"
+            title={language === "id" ? "Tentang Saya" : "About Me"}
             className={`neo-btn px-3 py-1.5 text-xs border-2 border-black ${
               section === "about"
                 ? "bg-[#FFE600] text-black shadow-[2px_2px_0px_#000]"
                 : "bg-[#0D0D12] text-zinc-300 hover:text-white"
             }`}
           >
-            🛏️ <span className="hidden sm:inline">BIO</span>
+            🛏️ <span className="hidden sm:inline">{language === "id" ? "BIO" : "ABOUT"}</span>
           </button>
           <button
             onClick={() => onSwitchSection("projects")}
-            title="Proyek"
+            title={language === "id" ? "Proyek" : "Projects"}
             className={`neo-btn px-3 py-1.5 text-xs border-2 border-black ${
               section === "projects"
                 ? "bg-[#FFE600] text-black shadow-[2px_2px_0px_#000]"
                 : "bg-[#0D0D12] text-zinc-300 hover:text-white"
             }`}
           >
-            💻 <span className="hidden sm:inline">PROYEK</span>
+            💻 <span className="hidden sm:inline">{language === "id" ? "PROYEK" : "PROJECTS"}</span>
           </button>
           <button
             onClick={() => onSwitchSection("skills")}
-            title="Keahlian"
+            title={language === "id" ? "Keahlian" : "Skills"}
             className={`neo-btn px-3 py-1.5 text-xs border-2 border-black ${
               section === "skills"
                 ? "bg-[#FFE600] text-black shadow-[2px_2px_0px_#000]"
                 : "bg-[#0D0D12] text-zinc-300 hover:text-white"
             }`}
           >
-            📚 <span className="hidden sm:inline">STACK</span>
+            📚 <span className="hidden sm:inline">{language === "id" ? "STACK" : "SKILLS"}</span>
           </button>
           <button
             onClick={() => onSwitchSection("contact")}
-            title="Kontak"
+            title={language === "id" ? "Kontak" : "Contact"}
             className={`neo-btn px-3 py-1.5 text-xs border-2 border-black ${
               section === "contact"
                 ? "bg-[#FFE600] text-black shadow-[2px_2px_0px_#000]"
                 : "bg-[#0D0D12] text-zinc-300 hover:text-white"
             }`}
           >
-            🚪 <span className="hidden sm:inline">KONTAK</span>
+            🚪 <span className="hidden sm:inline">{language === "id" ? "KONTAK" : "CONTACT"}</span>
           </button>
 
           {/* Language Switcher */}

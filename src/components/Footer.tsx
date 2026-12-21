@@ -6,7 +6,7 @@ import { useLanguage } from "@/context/LanguageContext";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  const { data } = useLanguage();
+  const { data, language } = useLanguage();
   const [copiedDiscord, setCopiedDiscord] = useState(false);
 
   const handleCopyDiscord = async () => {
@@ -82,9 +82,13 @@ export default function Footer() {
                   ? "bg-[#5865F2] text-white"
                   : "bg-[#171720] text-white hover:bg-[#5865F2]"
               }`}
-              title="Discord: itsmejunichi (Klik untuk salin username)"
+              title={
+                language === "id"
+                  ? "Discord: itsmejunichi (Klik untuk salin username)"
+                  : "Discord: itsmejunichi (Click to copy username)"
+              }
             >
-              {copiedDiscord ? "COPIED! ✓" : "DC 📋"}
+              {copiedDiscord ? (language === "id" ? "TERSALIN! ✓" : "COPIED! ✓") : "DC 📋"}
             </button>
           </div>
 
